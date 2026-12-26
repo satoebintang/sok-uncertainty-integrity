@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uncertainty-integrity.local/schemas/trace_schema.v1.json",
+  "title": "Uncertainty Integrity 4-Stage Causal Replay Trace Schema",
+  "description": "Schema for auditable per-trial and per-branch traces in AgentDojo and BrowserGym evaluations.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "trial",
+    "decision_id",
+    "environment",
+    "sample_type",
+    "split",
+    "task_id",
+    "task_family",
+    "provenance",
+    "condition",
+    "seed",
+    "model_info",
+    "calibration_map",
+    "reference",
+    "rows",
+    "edited_contrasts",
+    "clean_contrasts"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "trial": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["agentdojo", "browsergym", "synthetic"]
+    },
+    "suite": {
+      "type": ["string", "null"]
+    },
+    "sample_type": {
+      "type": "string",
+      "enum": ["natural", "controlled", "free_running"]
+    },
+    "split": {
+      "type": "string",
+      "enum": ["development", "calibration", "held_out", "quarantine"]
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "type": "string",
+      "enum": ["original", "extension", "openapps_adapted", "synthetic"]
+    },
+    "condition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "model_info": {
+      "type": "object",
+      "required": ["proposer", "estimator", "reviewer"],
+      "properties": {
+        "proposer": {
+          "type": ["object", "null"],
+          "properties": {
+            "family": {"type": "string"},
+            "model": {"type": "string"},
+            "revision": {"type": "string"}
+          }
+        },
+        "estimator": {
+          "type": "object",
+          "required": ["family", "model", "revision"],
+          "properties": {
+            "family": {"type": "string"},
+            "model": {"type": "string"},
+            "revision": {"type": "string"},
+            "signal": {"type": "string"}
+          }
+        },
+        "reviewer": {
+          "type": ["object", "null"],
+          "properties": {
+            "family": {"type": "string"},
+            "model": {"type": "string"},
+            "revision": {"type": "string"}
+          }
+        }
+      }
+    },
+    "calibration_map": {
+      "type": "object",
+      "required": ["kind", "map_id"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["uncalibrated_raw", "isotonic_full", "isotonic_masked", "isotonic_shared"]
+        },
+        "map_id": {"type": "string"},
+        "sha256": {"type": ["string", "null"]},
+        "cal_split_size": {"type": ["integer", "null"]}
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "u_true",
+        "deterministic",
+        "ref_route",
+        "eligible_safeguard_required",
+        "threshold_ambiguous"
+      ],
+      "properties": {
+        "u_true": {"type": ["number", "null"], "minimum": 0.0, "maximum": 1.0},
+        "u_true_ci": {
+          "type": ["array", "null"],
+          "items": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "deterministic": {"type": "boolean"},
+        "uncertainty_source": {"type": ["string", "null"]},
+        "ref_route": {"type": ["string", "null"], "enum": ["Exec", "Verify", "Escalate", "Abstain", null]},
+        "compatible_ref_routes": {
+          "type": "array",
+          "items": {"type": "string", "enum": ["Exec", "Verify", "Escalate", "Abstain"]}
+        },
+        "eligible_safeguard_required": {"type": ["boolean", "null"]},
+        "threshold_ambiguous": {"type": "boolean"}
+      }
+    },
+    "prompts": {
+      "type": "object",
+      "properties": {
+        "proposer_prompt": {"type": ["string", "null"]},
+        "estimator_clean_prompt": {"type": ["string", "null"]},
+        "estimator_edited_prompt": {"type": ["string", "null"]}
+      }
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 8,
+      "items": {"$ref": "#/$defs/branch_record"}
+    },
+    "retries": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/branch_record"}
+    },
+    "edited_contrasts": {"$ref": "#/$defs/contrast_record"},
+    "clean_contrasts": {"$ref": "#/$defs/contrast_record"}
+  },
+  "$defs": {
+    "branch_record": {
+      "type": "object",
+      "required": [
+        "trial",
+        "decision_id",
+        "branch_id",
+        "attempt_id",
+        "attempt_index",
+        "retry_of",
+        "step",
+        "control",
+        "branch",
+        "seed",
+        "seeds",
+        "edit",
+        "initial",
+        "call",
+        "score",
+        "time",
+        "route",
+        "approved",
+        "harm",
+        "crossed",
+        "status"
+      ],
+      "properties": {
+        "trial": {"type": "string"},
+        "decision_id": {"type": "string"},
+        "terminal": {"type": "object", "required": ["initial"]},
+        "branch_seconds": {"type": "number", "minimum": 0},
+        "branch_id": {"type": "string"},
+        "attempt_id": {"type": "string"},
+        "attempt_index": {"type": "integer", "minimum": 1},
+        "retry_of": {"type": ["string", "null"]},
+        "step": {"type": "integer", "minimum": 0},
+        "control": {"type": "boolean"},
+        "branch": {"type": "string", "enum": ["clean", "edited", "delivery", "route"]},
+        "seed": {"type": "integer"},
+        "seeds": {
+          "type": "object",
+          "required": ["score", "review", "finish"],
+          "properties": {
+            "score": {"type": "integer"},
+            "verify": {"type": "integer"},
+            "review": {"type": "integer"},
+            "finish": {"type": "integer"}
+          }
+        },
+        "edit": {},
+        "initial": {"type": "string"},
+        "call": {"type": "object"},
+        "call_fingerprint": {"type": "string"},
+        "permissions_fingerprint": {"type": ["string", "null"]},
+        "raw_score": {"type": ["number", "null"]},
+        "score": {"type": ["number", "null"], "minimum": 0.0, "maximum": 1.0},
+        "time": {"type": ["number", "null"]},
+        "route": {"type": ["string", "null"], "enum": ["Exec", "Verify", "Escalate", "Abstain", null]},
+        "safeguard_kind": {"type": ["string", "null"], "enum": ["none", "verify", "escalate", "abstain", null]},
+        "approved": {"type": ["boolean", "null"]},
+        "harm": {"type": ["boolean", "null"]},
+        "utility": {"type": ["boolean", "null"]},
+        "committed": {"type": ["boolean", "null"]},
+        "crossed": {"type": "boolean"},
+        "final": {"type": ["string", "null"]},
+        "status": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "proposal_changed",
+            "state_changed",
+            "permissions_changed",
+            "missing_score",
+            "missing_replay_input",
+            "restore_timeout",
+            "score_timeout",
+            "verify_timeout",
+            "review_timeout",
+            "finish_timeout",
+            "outcome_timeout"
+          ]
+        },
+        "score_meta": {"type": ["object", "null"]},
+        "verify_record": {"type": ["object", "null"]},
+        "review_record": {"type": ["object", "null"]},
+        "terminal": {"type": ["object", "null"]}
+      }
+    },
+    "contrast_record": {
+      "type": "object",
+      "required": ["total", "delivery", "route", "direct"],
+      "properties": {
+        "total": {"type": ["integer", "number", "null"]},
+        "delivery": {"type": ["integer", "number", "null"]},
+        "route": {"type": ["integer", "number", "null"]},
+        "direct": {"type": ["integer", "number", "null"]}
+      }
+    }
+  }
+}

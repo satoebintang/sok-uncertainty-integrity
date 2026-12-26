@@ -1,0 +1,85 @@
+# Separate worker environment, tested on macOS arm64. Run from repository root.
+# export PILOT_BROWSER_DIR="$(mktemp -d)"
+# B="$PILOT_BROWSER_DIR"
+# git clone https://github.com/facebookresearch/OpenApps.git "$B/OpenApps"
+# git -C "$B/OpenApps" checkout --detach 8e254ec01c13157a895399712aa4e17c290f7114
+# uv venv --python 3.12 "$B/bg"
+# uv pip install --python "$B/bg/bin/python" -r experiments/study/adapters/requirements-browser.txt
+# PLAYWRIGHT_BROWSERS_PATH="$B/browsers" "$B/bg/bin/python" -m playwright install chromium
+# After setup only PILOT_BROWSER_DIR is required. The worker reads the checkout
+# through PYTHONPATH. No external accounts or running servers are needed.
+# python3 -m unittest experiments.study.tests.test_pilot_browser
+annotated-doc==0.0.7
+annotated-types==0.8.0
+antlr4-python3-runtime==4.9.3
+anyio==4.16.0
+apsw==3.55.0.0
+apswutils==0.1.5
+attrs==26.1.0
+beautifulsoup4==4.15.0
+browsergym-core==0.14.3
+certifi==2026.11.20
+cffi==2.1.1
+click==8.5.1
+cloudpickle==3.1.3
+cryptography==51.0.1
+deepdiff==8.6.1
+farama-notifications==0.0.6
+fastapi==0.117.1
+fastcore==2.3.38
+fastlite==0.2.8
+feedgen==1.0.0
+greenlet==3.0.3
+gymnasium==1.4.0
+h11==0.16.0
+httpcore==1.0.9
+httpcore2==2.18.2
+httptools==0.9.0
+httpx==0.28.1
+httpx2==2.18.2
+hydra-core==1.3.8
+idna==3.22
+itsdangerous==2.2.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lxml==5.4.0
+markdown-it-py==4.4.0
+mcp==2.4.1
+mcp-types==2.4.1
+mdurl==0.1.2
+numpy==2.5.5
+oauthlib==4.0.1
+omegaconf==2.3.1
+opentelemetry-api==1.46.2
+orderly-set==5.5.0
+packaging==26.4
+pillow==13.0.0
+playwright==1.44.0
+pycparser==3.12
+pydantic==2.14.4
+pydantic-core==2.50.5
+pyee==11.1.0
+pygments==2.21.1
+pyjwt==2.15.1
+pyparsing==3.3.4
+python-dateutil==4.0.0
+python-dotenv==1.2.4
+python-fasthtml==0.12.50
+python-multipart==0.0.37
+pyyaml==6.0.5
+referencing==0.37.0
+rich==15.0.0
+rpds-py==2026.12.2
+shellingham==1.5.4
+soupsieve==4.1.6
+sse-starlette==3.0.3
+starlette==0.48.0
+truststore==0.10.5
+typer==0.29.5
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+uvicorn==0.58.0
+uvloop==0.24.0
+watchfiles==1.3.0
+websockets==17.4

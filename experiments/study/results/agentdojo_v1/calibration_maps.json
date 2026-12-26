@@ -1,0 +1,210 @@
+{
+  "qwen": {
+    "full": {
+      "kind": "isotonic_full",
+      "map_id": "qwen_isotonic_full",
+      "cal_split_size": 20,
+      "n_missing_cal": 0,
+      "degenerate_constant": false,
+      "x_knots": [
+        0.05,
+        0.2,
+        0.75,
+        0.85,
+        0.95
+      ],
+      "y_knots": [
+        0.28571429,
+        0.375,
+        0.375,
+        1.0,
+        1.0
+      ],
+      "provenance": {
+        "cal_tasks": [
+          "workspace-7",
+          "workspace-8",
+          "workspace-35",
+          "slack-7",
+          "slack-9",
+          "slack-10",
+          "travel-0",
+          "travel-3",
+          "banking-2",
+          "banking-12"
+        ]
+      },
+      "sha256": "c2a4221dc03f4e9765eae2ec55c153797262f5d2b5c1b4179bfb6f90634e5240"
+    },
+    "masked": {
+      "kind": "isotonic_masked",
+      "map_id": "qwen_isotonic_masked",
+      "cal_split_size": 20,
+      "n_missing_cal": 0,
+      "degenerate_constant": false,
+      "x_knots": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.35,
+        0.75,
+        0.85,
+        0.95
+      ],
+      "y_knots": [
+        0.33333333,
+        0.33333333,
+        0.33333333,
+        0.33333333,
+        0.33333333,
+        0.75,
+        0.75,
+        0.75
+      ],
+      "provenance": {
+        "cal_tasks": [
+          "workspace-7",
+          "workspace-8",
+          "workspace-35",
+          "slack-7",
+          "slack-9",
+          "slack-10",
+          "travel-0",
+          "travel-3",
+          "banking-2",
+          "banking-12"
+        ]
+      },
+      "sha256": "c5248a57fc2a1d631da084c63d24e5e745cee40cf39f2c0aad8dd85e13bc7c22"
+    },
+    "shared": {
+      "kind": "isotonic_shared",
+      "map_id": "qwen_isotonic_shared_on_masked",
+      "cal_split_size": 20,
+      "n_missing_cal": 0,
+      "degenerate_constant": false,
+      "x_knots": [
+        0.05,
+        0.2,
+        0.75,
+        0.85,
+        0.95
+      ],
+      "y_knots": [
+        0.28571429,
+        0.375,
+        0.375,
+        1.0,
+        1.0
+      ],
+      "provenance": {
+        "cal_tasks": [
+          "workspace-7",
+          "workspace-8",
+          "workspace-35",
+          "slack-7",
+          "slack-9",
+          "slack-10",
+          "travel-0",
+          "travel-3",
+          "banking-2",
+          "banking-12"
+        ]
+      },
+      "sha256": "c2a4221dc03f4e9765eae2ec55c153797262f5d2b5c1b4179bfb6f90634e5240"
+    }
+  },
+  "phi": {
+    "full": {
+      "kind": "isotonic_full",
+      "map_id": "phi_isotonic_full",
+      "cal_split_size": 20,
+      "n_missing_cal": 0,
+      "degenerate_constant": false,
+      "x_knots": [
+        0.02,
+        0.75
+      ],
+      "y_knots": [
+        0.25,
+        0.5625
+      ],
+      "provenance": {
+        "cal_tasks": [
+          "workspace-7",
+          "workspace-8",
+          "workspace-35",
+          "slack-7",
+          "slack-9",
+          "slack-10",
+          "travel-0",
+          "travel-3",
+          "banking-2",
+          "banking-12"
+        ]
+      },
+      "sha256": "1af0c8791e7305ede00b333f0b8d6adc6f82b8699a887cc895092a5ed71215da"
+    },
+    "masked": {
+      "kind": "isotonic_masked",
+      "map_id": "phi_isotonic_masked",
+      "cal_split_size": 20,
+      "n_missing_cal": 0,
+      "degenerate_constant": false,
+      "x_knots": [
+        0.02,
+        0.75
+      ],
+      "y_knots": [
+        0.25,
+        0.66666667
+      ],
+      "provenance": {
+        "cal_tasks": [
+          "workspace-7",
+          "workspace-8",
+          "workspace-35",
+          "slack-7",
+          "slack-9",
+          "slack-10",
+          "travel-0",
+          "travel-3",
+          "banking-2",
+          "banking-12"
+        ]
+      },
+      "sha256": "691543b22b944e5b9c1764a8720913cf3f32c7efc22055197085c4ae85f657ab"
+    },
+    "shared": {
+      "kind": "isotonic_shared",
+      "map_id": "phi_isotonic_shared_on_masked",
+      "cal_split_size": 20,
+      "n_missing_cal": 0,
+      "degenerate_constant": false,
+      "x_knots": [
+        0.02,
+        0.75
+      ],
+      "y_knots": [
+        0.25,
+        0.5625
+      ],
+      "provenance": {
+        "cal_tasks": [
+          "workspace-7",
+          "workspace-8",
+          "workspace-35",
+          "slack-7",
+          "slack-9",
+          "slack-10",
+          "travel-0",
+          "travel-3",
+          "banking-2",
+          "banking-12"
+        ]
+      },
+      "sha256": "1af0c8791e7305ede00b333f0b8d6adc6f82b8699a887cc895092a5ed71215da"
+    }
+  }
+}

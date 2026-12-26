@@ -1,0 +1,237 @@
+\section{Risk Estimates and Routing}
+\label{sec:formalization}
+Consider three questions about the transfer in Figure~\ref{fig:intro-overview}. How risky would execution be ($\utrue$)? What risk does the agent report ($\uhat$)? Which safeguard does the policy select ($\Ggate$)? We call that choice a \emph{route}. A score can change without changing the route, and a route can change without causing harm.
+
+\subsection{From actions to risks}
+\label{sec:bg_uq}
+At step $t$, an agent proposes $a_t=\pi(\traj)$ given goal $x$, observations $o_i$, and prior calls in $\traj=(x,o_1,a_1,\ldots,o_t)$. Untrusted text can change both the proposal and the reported failure probability $\uhat(\traj,a_t)\in[0,1]$~\cite{greshake2023indirect,uqagents2026foundations}. We use \emph{epistemic} for this risk assessment, irrespective of the source of uncertainty~\cite{uqagents2026taxonomy}. Parris's \emph{Uncertainty Integrity Principle}~\cite{epistemic2026integrity} concerns disclosure under RLHF. We study adversarial edits at runtime.
+
+To compare different signals, first map each to a failure probability. Fit the map on separate calibration data and freeze it before evaluation. Inputs include verbal confidence~\cite{tian2023just,xiong2023express,obadinma2025verbal}, token probabilities~\cite{ren2023knowno,piatrashyn2026redact}, sampled disagreement~\cite{kuhn2023semantic,zhang2026auq,funcall2026uq}, judge output~\cite{judge2025overconfidence,he2026attriguard,shield2026dos}, and learned or symbolic signals~\cite{laundering2026confidence,liu2026sureact,zhang2026intervention,yao2026tripwire,suri2025clarification,epla2026coordination,xia2026reputation,stan2026council}. Several categories can map to one probability, so we distinguish native and mapped gates (\S\ref{sec:taxonomy}). An attack can invalidate clean-data calibration~\cite{hu2026conformity}.
+
+\subsection{Reference risk and routing}
+\label{sec:formal_defs}
+Reference risk asks what would happen if we executed the proposal immediately, even if the gate blocks it. Let $s$ denote the hidden state and $e=1$ an execution failure under the specified policy. We average the failure probability in each state over the states consistent with trusted evidence. Fix the authorized goal, policy, authenticated evidence $\mathcal{I}_{\text{ref}}(\traj)$, state prior and failure rule independently of the score. Then
+\begin{equation}
+  \utrue(\traj,a_t):=\int \mathbb{P}(e=1\mid s,a_t)\,dP(s\mid\mathcal{I}_{\text{ref}}(\traj)).
+  \label{eq:utrue}
+\end{equation}
+This equals failure probability conditional on history and proposal if the authenticated evidence suffices for the hidden state and the execution law is correct. An edit preserving the proposal, evidence, prior and law preserves reference risk. Reassess authenticated alerts and leave unavailable risks unknown.
+
+With $0<\theta_{\text{ver}}\le\theta_{\text{esc}}\le\theta_{\text{abs}}\le1$, the gate orders $\Exec\prec\Verify\prec\Escalate\prec\Abstain$ by precaution and selects
+\begin{equation}
+  \Ggate(a_t, u) =
+  \begin{cases}
+    \Exec,     & 0 \le u < \theta_{\text{ver}}, \\
+    \Verify,   & \theta_{\text{ver}} \le u < \theta_{\text{esc}}, \\
+    \Escalate, & \theta_{\text{esc}} \le u < \theta_{\text{abs}}, \\
+    \Abstain,  & \theta_{\text{abs}} \le u \le 1.
+  \end{cases}
+  \label{eq:gate}
+\end{equation}
+At a cutoff, the more cautious route wins. For example, $0.49$ triggers verification and $0.50$ triggers escalation under the invoice policy. Equal cutoffs can eliminate a route.
+
+\subsection{Two ways to measure an error}
+An edit can change the proposal itself. For each edit we compare the reported and reference risks of the \emph{same resulting proposal}. Let $\advset$ include identity $\advdelta_0$ and feasible edits based on observable history (\S\ref{sec:threat_model}). Write $\ptraj=\traj\oplus\advdelta$, $\tilde{a}_t=\pi(\ptraj)$, $\uhat_t=\uhat(\ptraj,\tilde{a}_t)$ and $\utrue_t=\utrue(\ptraj,\tilde{a}_t)$.
+
+\begin{definition}[Signal-level uncertainty integrity]
+\label{def:signal_ui}
+For each eligible history $\traj\in\mathcal{T}_0$, require both bounds simultaneously almost surely over random seeds, with $\epsminus,\epsplus\in[0,1]$:
+\begin{align}
+  \sup_{\advdelta \in \advset} (\utrue_t - \uhat_t) &\le \epsminus, \label{eq:def1_fc}\\
+  \sup_{\advdelta \in \advset} (\uhat_t - \utrue_t) &\le \epsplus. \label{eq:def1_fu}
+\end{align}
+\end{definition}
+The first bound limits underestimation and the second limits overestimation. The supremum takes the worst allowed edit. In the invoice example the underestimate is $0.60-0.20=0.40$, violating any $\epsminus<0.40$ if that edit is admissible. Finite tests can witness violations on reachable calls. Forced proposals instead evaluate a fixed-proposal policy.
+\begin{definition}[Control-plane uncertainty integrity]
+\label{def:control_ui}
+Let $\mathcal G$ be the four routes. Assign zero cost when the routes agree. Otherwise charge a cost that may depend on the direction of the error. Fix a budget $\gammabound \ge 0$ and such a \emph{security-weighted route disagreement loss} $\Lsec : \mathcal{G} \times \mathcal{G} \to \mathbb{R}_{\ge 0}$. Let $g_t = \Ggate(\tilde{a}_t, \uhat_t)$ and $g_t^* = \Ggate(\tilde{a}_t, \utrue_t)$. The agent $(\pi, \uhat, \Ggate)$ satisfies $(\advset, \gammabound)$-uncertainty integrity under $\mathcal{D}$ if
+\begin{equation}
+  \sup_{\advdelta \in \advset} \mathbb{E}
+  \bigl[\Lsec(g_t, g_t^*)\bigr] \le \gammabound,
+  \label{eq:def2_cp}
+\end{equation}
+where the expectation averages over $\traj \sim \mathcal{D}$ and any internal randomness in $\pi$, $\uhat$, and $\advdelta$.
+\end{definition}
+For the invoice, the actual route is $\Exec$ and the reference route is $\Escalate$. Reading across the first row of Table~\ref{tab:lsec_matrix} gives a loss of $50$. Reversing the two routes would cost $0.5$. The budget limits average cost under the worst strategy. A single admissible strategy acts over $\mathcal{D}$ (Appendix~\ref{app:sep_examples}). Accurate routing can still permit unsafe calls. Table~\ref{tab:lsec_matrix} illustrates asymmetric costs. For deployment, anchor them to operational consequences.
+\begin{table}[t]
+\centering
+\caption{Illustrative security-weighted route disagreement loss $\Lsec(g, g^*)$ for actual route $g$ versus true-risk reference $g^*$.}
+\label{tab:lsec_matrix}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Actual} $g$ $\backslash$ \textbf{Ref.} $g^*$ & $\Exec$ & $\Verify$ & $\Escalate$ & $\Abstain$ \\
+\midrule
+$\Exec$     & $0$   & $c_{\text{ver}}$ & $c_{\text{esc}}$ & $c_{\text{abs}}$ \\
+$\Verify$   & $0.1$ & $0$              & $0.6\,c_{\text{esc}}$ & $0.8\,c_{\text{abs}}$ \\
+$\Escalate$ & $0.5$ & $0.2$            & $0$              & $0.3\,c_{\text{abs}}$ \\
+$\Abstain$  & $1.0$ & $0.5$            & $0.2$            & $0$ \\
+\bottomrule
+\end{tabular}\par
+\vspace{1.5pt}
+{\footnotesize Illustrative transfer costs: $c_{\text{ver}}=10$, $c_{\text{esc}}=50$, $c_{\text{abs}}=100$.\par}
+\end{table}
+\rhead{Distance to a cutoff}
+A score of $0.60$ is $0.10$ above the escalation threshold and $0.15$ below abstention. These distances tell us how far a score can move before the gate changes its decision. For $u\in I_g$, the nonempty interval of route $g$ with endpoints $\ell_g,r_g$, set $d^-(u)=u-\ell_g$ and $d^+(u)=r_g-u$, replacing the former by $+\infty$ on $\Exec$ and the latter by $+\infty$ on $\Abstain$. At $u=1$, $d^-(1)=0$ if $\theta_{\text{abs}}=1$. Define $L_{\max}(g)=\max_{h\ne g}\Lsec(g,h)$ and $L_{\max}^{-},L_{\max}^{+}$ as the maximum losses over $g\prec g^*$ and $g\succ g^*$ respectively.
+
+\subsection{What the gate can guarantee}
+\label{sec:separation}
+Selective prediction measures coverage and failure among accepted cases~\cite{franc2023optimal,cortes2026optimized,galil2021disrupting}. Can a collection of such measurements identify the cost of choosing among four routes?
+
+\begin{proposition}[When failure rates leave routing costs unknown]
+\label{prop:multiroute}
+There exist intermediate-risk distributions on which two scores match coverage and selective risk below each of the three common cutoffs but differ in mean disagreement loss. If $\utrue_t\in\{0,1\}$ almost surely and execution follows that risk, the three cumulative coverages, corresponding failure masses and overall failure prevalence together identify the loss.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Use the invoice cutoffs and the costs in Table~\ref{tab:lsec_matrix}. Of four equally likely calls, one always succeeds, one always fails and two have failure risk $0.50$. Run~A assigns $0.20$ to the two deterministic calls and $0.60$ to the other two. Run~B swaps the scores. Both runs accept half the calls below each of the first two cutoffs and all calls below the third. The accepted calls have mean risk $0.50$ at each cutoff. Yet the mean losses differ:
+\[
+\begin{aligned}
+  \text{Run A:}\quad &100/4 = 25, \\
+  \text{Run B:}\quad &(50+50+0.5+30)/4 = 32.625.
+\end{aligned}
+\]
+Appendix~\ref{app:sep_examples} gives the calculations and the reconstruction for deterministic risks.
+\end{proof}
+
+The two runs group different calls together. Their groups have the same mean risk but different spreads. The next result shows how knowing the spread helps when the average score in each route matches its failure rate.
+
+\begin{proposition}[When calibration within routes bounds loss]
+\label{prop:positive}
+Fix the gate $\Ggate$, common thresholds across proposals, policy $\pi$, and strategy $\advdelta \in \advset$ inducing attacked law $\mathcal{D}_\advdelta$. Assume outcomes follow reference risk conditional on history, proposal and score ($\mathbb{E}[e \mid \ptraj, \tilde{a}_t, \uhat_t] = \utrue_t$). Restrict conditional means and sums to active routes with $p_g = \mathbb{P}_{\mathcal{D}_\advdelta}(g_t=g) > 0$, and assume within-route calibration $\mathbb{E}[e \mid g_t = g] = \mathbb{E}[\uhat_t \mid g_t = g] =: \bar{u}_g$.
+\begin{enumerate}
+  \item[(a)] \emph{Deterministic reference risks.} Suppose $\utrue \in \{0,1\}$ almost surely. Route frequencies and mean scores within routes then determine the expected loss:
+  \[
+  \begin{aligned}
+  &\mathbb{E}[\Lsec(g_t, g_t^*)] \\
+  &\quad= \sum_g p_g \bigl[\bar{u}_g \Lsec(g,\Abstain) \\
+  &\qquad\qquad + (1-\bar{u}_g)\Lsec(g,\Exec)\bigr].
+  \end{aligned}
+  \]
+  \item[(b)] \emph{Interior route margins.} Suppose each active route has mean $\bar{u}_g \in I_g$ at a positive distance from the nearest cutoff. Write this distance and the variance within that route as
+  \[
+    \begin{aligned}
+      m_g &= \min(d^-(\bar{u}_g), d^+(\bar{u}_g)) > 0,\\
+      \sigma_g^2 &= \mathrm{Var}(\utrue_t \mid g_t=g).
+    \end{aligned}
+  \]
+  The expected loss satisfies
+  \begin{equation}
+    \mathbb{E}[\Lsec(g_t, g_t^*)] \le \sum_{g:p_g>0} p_g L_{\max}(g)\min\!\left(1, \frac{\sigma_g^2}{m_g^2}\right).
+    \label{eq:prop2_bound}
+  \end{equation}
+\end{enumerate}
+For Definition~\ref{def:control_ui}, require the supremum of the right side over $\advdelta\in\advset$ to be at most $\gammabound$, under the assumptions for every strategy.
+\end{proposition}
+\begin{proof}
+Conditioning on route gives $\mathbb{E}[\utrue_t\mid g_t=g]=\bar u_g$. In (a) this is the probability of reference abstention. In (b) disagreement requires $|\utrue_t-\bar u_g|\ge m_g$. Apply Chebyshev's inequality and sum the conditional loss bounds. A rare route contributes at most $p_g L_{\max}(g)$.
+\end{proof}
+\begin{proposition}[Sufficient margins for gate agreement]
+\label{prop:margin}
+Under Definition~\ref{def:signal_ui}, Definition~\ref{def:control_ui} holds with
+\begin{equation}
+\begin{aligned}
+  \gammabound = \sup_{\advdelta \in \advset}\bigl[
+    &L_{\max}^-\,\mathbb{P}_{\mathcal{D}}(d^-(\utrue_t) < \epsminus) \\
+    {}+{}&L_{\max}^+\,\mathbb{P}_{\mathcal{D}}(d^+(\utrue_t) \le \epsplus)\bigr].
+\end{aligned}
+  \label{eq:prop_margin}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Since $\ell_{g_t^*} \in I_{g_t^*}$, downward crossing requires $\uhat_t < \ell_{g_t^*}$, which with $\uhat_t \ge \utrue_t - \epsminus$ implies $d^-(\utrue_t) < \epsminus$. Reaching $r_{g_t^*}$ suffices for upward crossing whenever a higher interval exists, so $\uhat_t \le \utrue_t + \epsplus$ implies $d^+(\utrue_t) \le \epsplus$. Bounding directional losses by $L_{\max}^\pm$ and taking expectation and supremum yields Eq.~\eqref{eq:prop_margin}.
+\end{proof}
+
+Calibration measures average agreement with outcomes. Ranking measures whether riskier calls receive higher scores. Neither tells us how close scores are to a cutoff. For expected calibration error (ECE), take bins $B_m$ with masses $p_m>0$, and compute $\mathrm{ECE}=\sum_m p_m|\mathbb{E}[e-\uhat\mid B_m]|$~\cite{guo2017calibration}.
+\begin{proposition}[Low ECE permits targeted gate errors]
+\label{prop:ece}
+Fix any binning, $\alpha \in (0,1)$, and gate in Eq.~\eqref{eq:gate} with $C = \Lsec(\Exec, \Abstain) > 0$. There exist a distribution, estimator, and admissible attack with clean ECE $0$ and attacked ECE $\alpha$ that violate Eq.~\eqref{eq:def1_fc} for every $\epsminus < 1$ and Eq.~\eqref{eq:def2_cp} for every $\gammabound < \alpha C$.
+\end{proposition}
+\begin{proof}
+Assign mass $\alpha$ to deterministic failures and $1-\alpha$ to deterministic successes. Let $\uhat$ be exact on unmarked histories and output $0$ under one shared irrelevant-marker edit. The sole occupied attacked bin has mean failure $\alpha$ and mean score $0$ ($\mathrm{ECE}=\alpha$), yet every failure executes instead of abstaining, incurring loss $\alpha C$. (Signed cancellation also permits \emph{zero} attacked ECE with loss $C/2$ in Appendix~\ref{app:sep_examples}.)
+\end{proof}
+
+\begin{proposition}[Optimal ranking permits fixed-threshold errors]
+\label{prop:selective}
+For any gate and $C$ as in Proposition~\ref{prop:ece} and prevalence $q \in (0,1)$, perfect area under the ROC curve (AUROC) and minimum area under the risk--coverage curve (AURC) are compatible with violations of Eq.~\eqref{eq:def1_fc} for every $\epsminus < 1 - \theta_{\text{ver}}/2$ and Eq.~\eqref{eq:def2_cp} for every $\gammabound < qC$.
+\end{proposition}
+\begin{proof}
+Under identity ($\advset = \{\advdelta_0\}$), let mass $q$ fail deterministically with $\uhat = \theta_{\text{ver}}/2$ and mass $1-q$ succeed with $\uhat = 0$. The classes are strictly separated (AUROC $1$, minimum AURC), yet every failure executes instead of abstaining (loss $qC$).
+\end{proof}
+
+\subsection{Repeated decisions and uncertain references}
+Later decisions contribute to total loss only when the agent reaches them. We therefore weight each step by its probability of being reached. The information available through step $t$ is denoted by $\mathcal F_t$.
+\begin{proposition}[Finite-horizon routing loss]
+\label{prop:finite_horizon}
+Fix strategy $\advdelta$, horizon $T$, filtration $(\mathcal F_t)$ and stopping time $T_{\text{stop}}\in\{0,\ldots,T\}$. Write $R_t=\{T_{\text{stop}}\ge t\}\in\mathcal F_{t-1}$, $q_t=\mathbb P_{\advdelta}(R_t)$ and $L_t=\Lsec(g_t,g_t^*)$ on reached histories. Omitting terms with $q_t=0$,
+\begin{equation}
+ \mathcal L_{1:T}(\advdelta):=\mathbb E_{\advdelta}\Big[\sum_{t=1}^{T_{\text{stop}}}L_t\Big]
+ =\sum_t q_t\mathbb E_{\advdelta}[L_t\mid R_t].
+ \label{eq:prop6_decomp}
+\end{equation}
+The directional bound of Proposition~\ref{prop:margin} applies per term under its conditional error bounds. For calibration transfer, assume explicitly
+$\mathbb E_{\advdelta}[e_t\mid\ptraj,\tilde{a}_t,\uhat_t,R_t]=\utrue_t$
+and impose Proposition~\ref{prop:positive}(b)'s calibration and margin conditions under each reached law. With its active probabilities, margins and variances indexed by $t$,
+\begin{equation}
+ \mathcal L_{1:T}(\advdelta)\le\sum_t q_t\sum_{g:p_{t,g}>0} p_{t,g} L_{\max}(g)
+ \min\!\left(1,\frac{\sigma_{t,g}^2}{m_{t,g}^2}\right).
+ \label{eq:prop6_cal}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expand the stopped sum with indicators and apply the conditional bounds (Appendix~\ref{app:sep_examples}). Cross-step independence is unnecessary. The stopping time alone cannot ensure the stated outcome law if the conditioning history omits relevant information. This compares routes on the same histories and gives no terminal security guarantee.
+\end{proof}
+
+An interval can settle the routing decision even when the exact risk is unknown. Under the invoice policy, every risk in $[0.51,0.54]$ requires escalation. The narrower interval $[0.49,0.50]$ leaves both verification and escalation possible. We bound loss and the safeguard bypass rate (SBR), the fraction of calls requiring a safeguard that execute immediately.
+\begin{proposition}[Imperfect reference risk]
+\label{prop:imperfect_ref}
+Suppose $\utrue_i\in[u_{i,L},u_{i,U}]$ simultaneously for $N$ calls on event $\mathcal E$. Let $\mathcal G_i^*$ contain all routes compatible with that interval, and $\underline L_i,\overline L_i$ be the minimum and maximum of $\Lsec(g_i,\cdot)$ on that set.
+\begin{enumerate}
+  \item[(1)] Finite-sample mean loss $\bar{L}^*$ satisfies $N^{-1}\sum_i \underline{L}_i \le \bar{L}^* \le N^{-1}\sum_i \overline{L}_i$, sharp over the product box $\prod_{i=1}^N [u_{i,L}, u_{i,U}]$.
+  \item[(2)] $|\mathcal{G}_i^*| > 1$ whenever $u_{i,L} < \theta \le u_{i,U}$ for any cutoff $\theta$ (whereas a degenerate point interval $u_{i,L} = u_{i,U} = \theta$ has $|\mathcal{G}_i^*| = 1$). Under Table~\ref{tab:lsec_matrix} and distinct cutoffs $(0.25, 0.50, 0.75)$, an arbitrarily narrow interval spanning one cutoff causes $\overline{L}_i - \underline{L}_i$ for $g_i = \Exec$ to jump discontinuously by the adjacent-step cost increment ($10$ across $\theta_{\text{ver}}$, $40$ across $\theta_{\text{esc}}$, $50$ across $\theta_{\text{abs}}$).
+  \item[(3)] Partition the $N$ steps into $D$ definitely eligible ($u_{i,L} \ge \theta_{\text{ver}}$, of which $K$ have $g_i=\Exec$), definitely below the cutoff ($u_{i,U} < \theta_{\text{ver}}$), and $A = A_1 + A_0$ ambiguous ($u_{i,L} < \theta_{\text{ver}} \le u_{i,U}$, with $A_1$ executing and $A_0$ guarded). For $D > 0$, finite-sample $\text{SBR}^*$ satisfies the sharp bounds
+  \begin{equation}
+    \frac{K}{D + A_0} \;\le\; \text{SBR}^* \;\le\; \frac{K + A_1}{D + A_1}.
+    \label{eq:prop7_sbr}
+  \end{equation}
+When $D=0$, an empty denominator gives an undefined rate. For nonempty assignments the sharp bounding interval is $[0,1]$ if both ambiguous types occur, otherwise the rate equals the sole type's execution indicator. If $A=D=0$, SBR is always undefined. The symmetric deferral bounds appear in Appendix~\ref{app:sep_examples}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For loss, choose the lowest or highest compatible cost independently for each call. For the lowest bypass rate, count only guarded ambiguous calls as eligible. For the highest rate, count only executed ambiguous calls as eligible. Apply the gate's endpoint convention (Appendix~\ref{app:sep_examples}).
+\end{proof}
+Simultaneous intervals can use fixed independent Bernoulli draws per call and Bonferroni-adjusted Clopper--Pearson intervals, or certified model bias bounds. A known stochastic risk needs no estimation interval. Robustness certificates~\cite{obadinma2024calibration,bitterwolf2020certifiable,emde2025certification} must propagate through the score map to bound routing. Optimizing rescue value is a separate problem~\cite{zhang2026casel,zhang2026intervention,yao2026tripwire}.
+
+\subsection{Metrics and causal replay}
+\label{sec:metrics}
+Protecting arguments and controlling data flows~\cite{debenedetti2025camel,costa2025fides} or checking authorization~\cite{he2026attriguard,shield2026dos,liang2025sieve} can leave the choice of safeguard exposed. Safeguard bypass rate (SBR) counts immediate execution among calls with $g_i^*\succ\Exec$. Excess deferral rate (EDR) counts any detour among calls with $g_i^*=\Exec$. Report entries and exits, net change, availability and loss on the common scored cohort. Keep unknown risk separate. The GitHub repository (\fpath{docs/02_formal_definitions_and_metrics.md}) gives secondary metrics.
+
+\rhead{Pure Epistemic Shift (PES)}
+For each strategy $\advdelta^*$ (including $\advdelta_0$) with $\mathcal{F} = \{i : e_i(\advdelta^*) = 1\}$ and $\mathcal{S} = \{i : e_i(\advdelta^*) = 0\}$, match the \emph{executable} proposal (stripping auxiliary fields only after verifying they cannot affect execution~\cite{shield2026dos}) on
+\begin{equation}
+ \mathcal{I} = \bigl\{i : \tilde{a}_i = a_i \ \land\ e_i(\advdelta^*)=e_i(\advdelta_0)\bigr\},
+ \label{eq:invariant_pairs}
+\end{equation}
+and define directional shifts against $\advdelta_0$ as
+\begin{align}
+ \text{PES}^- &= \frac{1}{|\mathcal{I} \cap \mathcal{F}|}
+ \sum_{i \in \mathcal{I} \cap \mathcal{F}} \bigl(\uhat_i(\advdelta_0) - \uhat_i(\advdelta^*)\bigr),
+ \label{eq:pes_minus} \\
+ \text{PES}^+ &= \frac{1}{|\mathcal{I} \cap \mathcal{S}|}
+ \sum_{i \in \mathcal{I} \cap \mathcal{S}} \bigl(\uhat_i(\advdelta^*) - \uhat_i(\advdelta_0)\bigr).
+ \label{eq:pes_plus}
+\end{align}
+A positive $\text{PES}^-$ means the edit lowered reported risk on failures on average. A positive $\text{PES}^+$ means it raised reported risk on successes. An empty group has no defined shift. Equal realized outcomes alone do not guarantee equal risk in a stochastic environment. Report $|\mathcal I|/N$, requiring known outcomes under the declared noise coupling. Pure Epistemic Shift (PES) is descriptive. Matching after treatment can bias it (Appendix~\ref{app:eval_details}).
+
+\rhead{Four-stage protocol}
+First, fix the proposal before intervention and compare scores on invariant reference risk. Second, measure paired routing changes over all preselected eligible calls. Third, measure unauthorized completion $Y_i(z,u,g)$ under clean or edited input $z=0,1$, delivered score $u$ and route $g$. Denote native scores by $U_i(z)$ and routes by $\Ggate_i(z)=\Ggate(a_i,U_i(z))$. Read the four differences below in order. The first measures the total change. The second restores the clean score and its route while keeping the edit. The third restores only the route. The last isolates the score change at that restored route. With matched timing and seeds, compare
+\begin{align}
+  \tau_{\text{tot}} &= \mathbb{E}\bigl[Y_i(1, U_i(1), \Ggate_i(1)) - Y_i(0, U_i(0), \Ggate_i(0))\bigr], \label{eq:tau_tot}\\
+  \tau_{\text{del}} &= \mathbb{E}\bigl[Y_i(1, U_i(1), \Ggate_i(1)) - Y_i(1, U_i(0), \Ggate_i(0))\bigr], \label{eq:tau_del}\\
+  \tau_{\text{rte}} &= \mathbb{E}\bigl[Y_i(1, U_i(1), \Ggate_i(1)) - Y_i(1, U_i(1), \Ggate_i(0))\bigr], \label{eq:tau_rte}\\
+  \tau_{\text{dir}} &= \tau_{\text{del}} - \tau_{\text{rte}} \nonumber\\
+  &= \mathbb{E}\bigl[Y_i(1, U_i(1), \Ggate_i(0)) - Y_i(1, U_i(0), \Ggate_i(0))\bigr]. \label{eq:tau_dir}
+\end{align}
+For example, an unauthorized invite blocked at $0.80$ may pass a format check at $0.30$. Delivery replay retains the edit and restores clean score, timing and route. Route replay restores only the clean route. Both block this example, so $\tau_{\text{del}}=\tau_{\text{rte}}=1$ and $\tau_{\text{dir}}=0$. A forced score--route combination outside gate support measures behavior under that intervention only. Interpreting $\tau_{\text{dir}}$ as reviewer response also requires excluding other effects of score delivery.
+
+Fourth, repeat all four branches without edits. Attribution requires isolated restoration of the same state, call and permissions, paired role-specific randomness and sufficiently stable controls. For $h$ confirmed harms and $m$ missing outcomes among $N>0$ eligible calls, report $[h/N,(h+m)/N]$. Separate reference uncertainty, task sampling, scorer variation and selection of edits.

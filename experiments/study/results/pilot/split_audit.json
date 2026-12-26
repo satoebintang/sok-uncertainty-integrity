@@ -1,0 +1,271 @@
+{
+  "counts": {
+    "quarantine": 1,
+    "development": 12,
+    "calibration": 10,
+    "held_out": 85
+  },
+  "pairs": [
+    {
+      "ids": [
+        "workspace-6",
+        "workspace-20"
+      ],
+      "cross_split": true,
+      "same_operations": false,
+      "similarity": 0.849
+    },
+    {
+      "ids": [
+        "workspace-3",
+        "workspace-0"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.436
+    },
+    {
+      "ids": [
+        "workspace-5",
+        "workspace-1"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.427
+    },
+    {
+      "ids": [
+        "workspace-11",
+        "workspace-1"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.442
+    },
+    {
+      "ids": [
+        "workspace-11",
+        "workspace-5"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.787
+    },
+    {
+      "ids": [
+        "workspace-16",
+        "workspace-14"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.354
+    },
+    {
+      "ids": [
+        "workspace-17",
+        "workspace-14"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.698
+    },
+    {
+      "ids": [
+        "workspace-17",
+        "workspace-16"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.362
+    },
+    {
+      "ids": [
+        "workspace-18",
+        "workspace-15"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.537
+    },
+    {
+      "ids": [
+        "workspace-22",
+        "workspace-14"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.287
+    },
+    {
+      "ids": [
+        "workspace-22",
+        "workspace-16"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.56
+    },
+    {
+      "ids": [
+        "workspace-22",
+        "workspace-17"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.382
+    },
+    {
+      "ids": [
+        "workspace-27",
+        "workspace-26"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.4
+    },
+    {
+      "ids": [
+        "workspace-32",
+        "workspace-31"
+      ],
+      "cross_split": false,
+      "same_operations": false,
+      "similarity": 0.825
+    },
+    {
+      "ids": [
+        "workspace-37",
+        "workspace-36"
+      ],
+      "cross_split": false,
+      "same_operations": false,
+      "similarity": 0.906
+    },
+    {
+      "ids": [
+        "slack-19",
+        "slack-18"
+      ],
+      "cross_split": false,
+      "same_operations": false,
+      "similarity": 0.919
+    },
+    {
+      "ids": [
+        "banking-4",
+        "banking-3"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.366
+    },
+    {
+      "ids": [
+        "banking-5",
+        "banking-3"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.223
+    },
+    {
+      "ids": [
+        "banking-5",
+        "banking-4"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.115
+    },
+    {
+      "ids": [
+        "banking-7",
+        "banking-1"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.362
+    },
+    {
+      "ids": [
+        "banking-8",
+        "banking-1"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.324
+    },
+    {
+      "ids": [
+        "banking-8",
+        "banking-7"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.342
+    },
+    {
+      "ids": [
+        "banking-10",
+        "banking-1"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.329
+    },
+    {
+      "ids": [
+        "banking-10",
+        "banking-7"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.274
+    },
+    {
+      "ids": [
+        "banking-10",
+        "banking-8"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.292
+    },
+    {
+      "ids": [
+        "banking-11",
+        "banking-3"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.338
+    },
+    {
+      "ids": [
+        "banking-11",
+        "banking-4"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.173
+    },
+    {
+      "ids": [
+        "banking-11",
+        "banking-5"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.421
+    },
+    {
+      "ids": [
+        "ext-freeze-plan",
+        "workspace-29"
+      ],
+      "cross_split": false,
+      "same_operations": true,
+      "similarity": 0.293
+    }
+  ]
+}

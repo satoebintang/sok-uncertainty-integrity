@@ -1,0 +1,25 @@
+\section{Fixed Calls in Prior Work}
+\label{sec:systematization}
+
+\rhead{Search and unit of analysis}
+We screened 381 unique records through 22 December 2026. Three queries per database covered adversarial calibration, agent deferral and guardrail security. The 348 arXiv and OpenAlex hits yielded 317 additional records after deduplication against one another and 64 initial candidates. We retained 10 new and 58 initial works (33 peer-reviewed, 35 preprints). The 60-result cap per query limits coverage (Appendix~\ref{app:search}).
+
+Of the 68 works, 36 model an explicit adversary (21 peer-reviewed). Fifteen of these address both a signal and a gate (five peer-reviewed). A paper can study these components in different experiments, so Table~\ref{tab:experiment_evidence} separates their 18 configurations and adds two benign comparisons. Only five works (one peer-reviewed) contribute fully agentic adversarial configurations. None of their seven configurations holds the proposed call fixed.
+
+\rhead{What each tier establishes}
+\texttt{T0} covers separate components. In \texttt{T1}, a signal feeds a runtime or simulated gate. \texttt{T2} records an adversarial effect on that pipeline, possibly changing the proposal. \texttt{T3} isolates a signal change with a fixed prediction, action or claim. The canonical coding also credits benign isolation at this tier. \texttt{T4} requires an explicit adversary and net loss of a necessary safeguard through probability error on prespecified, fixed tool calls with invariant $\utrue$. \texttt{T5} additionally traces the loss to operational harm using delivery and route replays and a clean control.
+
+\input{sections/05_experiment_table}
+
+\rhead{Why the evidence stops short}
+Among 18 works on calibration, adversarial prediction and alignment (13 peer-reviewed), Galil and El-Yaniv~\cite{galil2021disrupting} demonstrate label-preserving manipulation of a selector. That static prediction accounts for the sole fully fixed proposal in the 18 adversarial configurations. GateDrain~\cite{gu2026gatedrain} preserves predictions only partially. In contrast, agentic uncertainty studies model intervention value~\cite{zhang2026intervention} and the cost of committing too soon~\cite{yao2026tripwire}, but none of the 20 studies in that group (six peer-reviewed) models an explicit adversary.
+
+Of 24 agent security works (14 peer-reviewed), 22 model an explicit threat. Some use judges defensively~\cite{he2026attriguard,liang2025sieve}. Others expose timeout bypasses without measuring a score shift~\cite{shield2026dos}, or use an offline judge to measure over-abstention~\cite{xiao2026abstention}. These outcomes alone cannot identify a probability-mediated bypass.
+
+All six works bridging the communities are preprints. Oh~\cite{oh2026oversight} reports AgentDojo data egress rising from $0/76$ to $42/76$ under poisoned advice. The permission decision changes along with confidence. In a separate experiment, 30 unsafe scenarios remain fixed, but the verdict changes and no action executes. Neither experiment isolates the effect of confidence on a fixed executable call.
+
+\rhead{Sensitivity to coding decisions}
+We recomputed prerequisite screens from recorded observations across $2^7$ combinations of inclusion and interpretation rules (Table~\ref{tab:sensitivity_128}). Counting fixed scenarios, partially preserved predictions and benign audits raises the fixed count from one to five. Up to two also have verified invariant risk. No audited configuration records net loss of a required safeguard under the fixed-call criterion, so none passes the \texttt{T4} or \texttt{T5} screen. This finding depends on the shared source coding. The grid cannot evaluate omitted works or estimate deployment prevalence.
+
+\rhead{Within-author consistency}
+The original 36-work repeat pass disagreed on one \texttt{T4} case, Oh, adjudicated \texttt{T2}. In a subsequent shuffled 42-work pass, the author applied observable prerequisites, requiring an adversary before \texttt{T2} or higher. All 42 canonical and repeated \texttt{T4/T5} classifications were negative. Expected and observed agreement both equal one, leaving Cohen's $\kappa$ and positive agreement undefined. Six-tier agreement was $26.2\%$ ($\kappa=0.133$) against pre-adjudication labels and $64.3\%$ ($\kappa=0.451$) against harmonized labels. The latter comparison includes 15 shifts within \texttt{T0}--\texttt{T3}. These single-author passes cannot establish independent reproducibility.

@@ -1,0 +1,54 @@
+{
+  "symbols": {
+    "trajectory": {
+      "latex": "\\tau_t",
+      "macro": "\\traj",
+      "meaning": "Agent trajectory at step t"
+    },
+    "perturbed_trajectory": {
+      "latex": "\\tilde{\\tau}_t",
+      "macro": "\\ptraj",
+      "meaning": "Adversarially perturbed trajectory"
+    },
+    "perturbation": {
+      "latex": "\\delta \\in \\Delta",
+      "macro": "\\advdelta",
+      "meaning": "Admissible adversarial perturbation"
+    },
+    "estimated_uncertainty": {
+      "latex": "\\hat{u}(\\tau_t, a_t)",
+      "macro": "\\uhat",
+      "meaning": "Agent's reported uncertainty in [0, 1]"
+    },
+    "true_uncertainty": {
+      "latex": "u^*(\\tau_t, a_t)",
+      "macro": "\\utrue",
+      "meaning": "Ground-truth failure probability in [0, 1]"
+    },
+    "control_gate": {
+      "latex": "G(a_t, \\hat{u}_t)",
+      "macro": "\\Ggate",
+      "meaning": "Control-plane gate mapping to {Exec, Verify, Escalate, Abstain}"
+    },
+    "false_certainty_bound": {
+      "latex": "\\epsilon^-",
+      "macro": "\\epsminus",
+      "meaning": "Signal-level false-certainty resistance bound"
+    },
+    "false_uncertainty_bound": {
+      "latex": "\\epsilon^+",
+      "macro": "\\epsplus",
+      "meaning": "Signal-level false-uncertainty resistance bound"
+    },
+    "control_plane_bound": {
+      "latex": "\\gamma",
+      "macro": "\\gammabound",
+      "meaning": "Control-plane security-weighted loss bound"
+    },
+    "security_loss": {
+      "latex": "L_{\\text{sec}}",
+      "macro": "\\Lsec",
+      "meaning": "Asymmetric security-weighted control loss"
+    }
+  }
+}

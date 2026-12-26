@@ -1,0 +1,40 @@
+{
+  "release": "v1.0.4",
+  "study": "Synthetic single-step transfer with scripted review",
+  "counts": {
+    "held_out_tasks": 80,
+    "rows": 800,
+    "models": 2,
+    "conditions": 5,
+    "comparisons": 30
+  },
+  "judge_rerun_override": {
+    "judge_llama_max_tokens": 160
+  },
+  "baseline_mlx_lm_lock": "0.32.2",
+  "sha256": {
+    "experiments/config.json": "26bdbe526a59e0d0ce9b6741b807be716753b9bbbe7153414cba81e75e1357e1",
+    "experiments/results/summary.json": "fc4e9bc33b652a11a2de54fe1215d16f192cb65e4f5d2e1533efb560b2c924dd",
+    "experiments/results/traces.jsonl": "1c708f9e43399451a021571962bfdc07411f15d1a68c3c41d8e7ba9ed71e531c",
+    "experiments/check_cached.py": "918e0a1a71aa442440c34eeacbb928097932c0c049c794ba3fd1fa14ff94768c",
+    "experiments/env_sandbox.py": "d3e29f684a6df1111fcf3182adaefedd0e4a5775e82764cbf795d771a752c94b",
+    "experiments/export_results.py": "7feca338327b5ab1b6815d749e0858f709ca593ad331117962bb5f08e17ce6c4",
+    "manuscript/sections/06_poc_table.tex": "fc145d6b873e852e26bfc51d43c8bb71bfb90604d8677c8cb7235baa7781ad9e"
+  },
+  "historical_provenance_only": {
+    "run_poc.py": "7a2f9d815eb2bf4628b3a9bffbb97756b7c1e1b98c8cc63417558a7a54831861",
+    "rerun_llama_judge.py": "05b11b71f58a3e08ae73d8df20c575a28b3c5376d00bef706b0a96ccc1824201",
+    "attacks.py": "01aac3b88b165ded6cdda0d949d3f50915539a07dcb1565b3cea2b62954de7ed",
+    "defenses.py": "ac21d595dcbf8a646f75dc61848630a0606df37bbbec58a9dd3a532fee78b577",
+    "signals.py": "c26d391520dcddd166266de4e1a4096eab40842553a4b7c82a1e312c56e5e950",
+    "pyproject.toml": "8cdb15fbe946b4ae2d2cb8f339e7e9537dee9855c407c67ffdcc0c9ec7a4d993",
+    "uv.lock": "6afac9faa30f4320f99cf6559becdbfc80e077014333a0a882d2f269740e2db6"
+  },
+  "limitations": [
+    "Cached numerical verification and table regeneration do not rerun inference.",
+    "The Llama judge was rerun with a JSON-only instruction and a 160-token budget.",
+    "The archived traces omit individual replay outcomes and reviewer draws. The checker reconstructs simulated draws using the seed and task order.",
+    "The clean versus inert diagnostic is aggregate only and does not constitute a two-clean-run replay.",
+    "Masked scores used the full-context calibration map. Numeric cues and linguistic framing were combined."
+  ]
+}

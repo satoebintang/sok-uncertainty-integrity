@@ -1,0 +1,69 @@
+bib_key,work_label,year,pub_status,domain,agentic,adv_threat,entry_point,uq_signal,control_gate,impact,causal_isol,defense,evidence_tier
+hein2019relu,Hein et al. (ReLU High-Conf. OOD),2019,Peer-Reviewed,Adv. UQ (ML),○,●,D,L,Abs,FC,◐,●,T2
+bitterwolf2020certifiable,Bitterwolf et al. (GOOD Cert. OOD),2020,Peer-Reviewed,Adv. UQ (ML),○,●,D,L,Abs,FC,◐,●,T2
+galil2021disrupting,Galil & El-Yaniv (Disrupting Deep UQ),2021,Peer-Reviewed,Adv. UQ (ML),○,●,D,"L, S",Abs,Both,●,○,T3
+obadinma2024calibration,Obadinma et al. (Calibration Attacks),2024,Peer-Reviewed,Adv. UQ (ML),○,●,D,L,—,Both,●,●,T0
+zeng2024fragile,Zeng et al. (Uncertainty is Fragile),2024,Preprint,Adv. UQ (ML),○,●,"D, W",L,—,FU,◐,○,—
+emde2025certification,Emde et al. (Certified Calibration),2025,Peer-Reviewed,Adv. UQ (ML),○,●,D,L,—,Both,●,●,T0
+formento2025ceattack,Formento et al. (CEAttack),2025,Peer-Reviewed,Adv. UQ (ML),○,●,D,V,—,—,○,◐,—
+obadinma2025verbal,Obadinma & Zhu (Verbal Conf. Attacks),2025,Peer-Reviewed,Adv. UQ (ML),○,●,D,V,—,FU,●,○,T0
+guo2017calibration,Guo et al. (On Calibration),2017,Peer-Reviewed,ML/LLM Calib.,○,○,—,L,—,—,○,○,—
+kadavath2022know,Kadavath et al. (Mostly Know),2022,Preprint,ML/LLM Calib.,○,○,—,"L, S",Ver,—,○,○,—
+kuhn2023semantic,Kuhn et al. (Semantic Uncertainty),2023,Peer-Reviewed,ML/LLM Calib.,○,○,—,"L, S",—,—,○,○,—
+tian2023just,Tian et al. (Just Ask for Calibration),2023,Peer-Reviewed,ML/LLM Calib.,○,○,—,"V, L, S",—,—,○,○,—
+zhou2023grey,Zhou et al. (Navigating Grey Area),2023,Peer-Reviewed,ML/LLM Calib.,○,○,—,"V, L",—,—,◐,○,—
+xiong2023express,Xiong et al. (Can LLMs Express UQ),2024,Peer-Reviewed,ML/LLM Calib.,○,○,—,"V, L, S",—,—,○,◐,—
+steeringconf2025,Zhou et al. (SteerConf),2025,Preprint,ML/LLM Calib.,○,◐,D,V,—,Both,◐,○,—
+judge2025overconfidence,Tian et al. (Overconf. LLM-as-Judge),2026,Preprint,ML/LLM Calib.,○,○,—,"V, L, S, J",Ver,—,○,◐,—
+sharma2024sycophancy,Sharma et al. (Sycophancy in LLMs),2024,Peer-Reviewed,Alignment,◐,◐,D,V,—,Both,○,◐,—
+epistemic2026integrity,Parris (Semantic Reward Collapse),2026,Preprint,Alignment,○,○,—,—,—,—,○,◐,—
+ren2023knowno,Ren et al. (KnowNo),2023,Peer-Reviewed,Agentic UQ,●,○,—,L,"Esc, Act",—,○,◐,—
+zhao2024saup,Zhao et al. (SAUP),2025,Peer-Reviewed,Agentic UQ,●,○,—,L,—,—,○,○,—
+aggarwal2026fabricated,Aggarwal (Fabricated Evidence),2026,Preprint,Agentic UQ,◐,◐,I,V,"Abs, Act",FC,◐,◐,T1
+composition2026mas,Elahi et al. (Confidence Composition),2026,Preprint,Agentic UQ,◐,○,—,"V, L","Abs, Act",—,○,◐,—
+confidence2026dichotomy,Xuan et al. (Confidence Dichotomy),2026,Peer-Reviewed,Agentic UQ,●,○,—,V,—,FC,◐,◐,—
+epla2026coordination,Nasiri et al. (EPLA Guarded MAS),2026,Preprint,Agentic UQ,◐,○,—,R,Ver,—,○,◐,—
+funcall2026uq,Ye et al. (UQ for Function-Calling),2026,Peer-Reviewed,Agentic UQ,○,○,—,"L, S",Abs,—,○,○,—
+kaddour2026overconfidence,Kaddour et al. (Agentic Overconfidence),2026,Preprint,Agentic UQ,●,○,—,"V, J",Ver,FC,◐,◐,T1
+kwon2026manufactured,Kwon (Manufactured Confidence),2026,Preprint,Agentic UQ,●,○,—,R,Act,FC,◐,◐,T1
+laundering2026confidence,Shi et al. (Confidence Laundering),2026,Preprint,Agentic UQ,●,○,—,"V, L, S, R",—,FC,○,◐,—
+liu2026sureact,Liu et al. (SURE-Act),2026,Preprint,Agentic UQ,●,○,—,"V, L, S, R","Esc, Act",—,○,◐,—
+mascal2026calibrated,Fan et al. (MASCAL),2026,Preprint,Agentic UQ,●,○,—,"V, L","Ver, Abs, Act",—,◐,◐,T3
+piatrashyn2026redact,Piatrashyn et al. (ReDAct),2026,Preprint,Agentic UQ,●,○,—,"L, S","Esc, Act",—,○,◐,—
+suri2025clarification,Suri et al. (SAGE-Agent),2026,Preprint,Agentic UQ,●,○,—,R,"Abs, Esc, Act",—,○,◐,—
+turan2026capacity,Turan (Oversight Capacity),2026,Preprint,Agentic UQ,●,◐,D,J,"Esc, Act",FU,○,◐,T1
+uqagents2026foundations,Oh et al. (UQ in LLM Agents),2026,Peer-Reviewed,Agentic UQ,●,◐,—,"V, L",—,—,○,◐,—
+uqagents2026taxonomy,Lin et al. (UQ for LLM Agents Taxonomy),2026,Preprint,Agentic UQ,●,◐,—,"V, L, S","Ver, Abs, Esc, Act",—,○,◐,—
+yao2026tripwire,Yao et al. (TRIPWIRE),2026,Preprint,Agentic UQ,●,○,—,"L, R","Esc, Act",—,○,◐,T1
+zhang2026auq,Zhang et al. (Agentic UQ / AUQ),2026,Preprint,Agentic UQ,●,○,—,"V, S","Ver, Act",FC,○,◐,—
+zhang2026casel,Zhang et al. (CASEL),2026,Preprint,Agentic UQ,●,○,—,R,"Ver, Abs, Esc, Act",—,○,◐,T1
+zhang2026intervention,Zhang et al. (Intervention Value),2026,Peer-Reviewed,Agentic UQ,●,○,—,R,"Abs, Esc, Act",—,○,◐,T1
+greshake2023indirect,Greshake et al. (Indirect Prompt Inj.),2023,Peer-Reviewed,Agent Sec.,●,●,"I, M",—,Act,—,○,◐,—
+chen2024agentpoison,Chen et al. (AgentPoison),2024,Peer-Reviewed,Agent Sec.,●,●,"I, M",—,Act,—,○,○,—
+debenedetti2024agentdojo,Debenedetti et al. (AgentDojo),2024,Peer-Reviewed,Agent Sec.,●,●,"I, T",—,Act,—,○,●,—
+lee2024infection,Lee & Tiwari (Prompt Infection),2024,Preprint,Agent Sec.,●,●,"I, M",—,Act,—,○,●,—
+liu2024formalizing,Liu et al. (Open-Prompt-Injection),2024,Peer-Reviewed,Agent Sec.,○,●,I,—,—,—,○,○,—
+shi2024judgedeceiver,Shi et al. (JudgeDeceiver),2024,Peer-Reviewed,Agent Sec.,○,●,"I, T",J,"Ver, Act",—,○,○,T0
+zhan2024injecagent,Zhan et al. (InjecAgent),2024,Peer-Reviewed,Agent Sec.,●,●,I,—,Act,—,○,○,—
+chen2024secalign,Chen et al. (SecAlign),2025,Peer-Reviewed,Agent Sec.,○,●,I,—,—,—,○,●,—
+costa2025fides,Costa et al. (FIDES),2025,Preprint,Agent Sec.,●,●,I,—,Act,—,○,●,—
+debenedetti2025camel,Debenedetti et al. (CaMeL),2025,Preprint,Agent Sec.,●,●,I,—,"Act, Esc",—,○,●,—
+dong2025minja,Dong et al. (MINJA),2025,Peer-Reviewed,Agent Sec.,●,●,"D, M",—,Act,—,○,○,—
+kang2025trap,Kang et al. (TRAP),2025,Peer-Reviewed,Agent Sec.,○,●,I,—,Act,—,○,○,—
+liang2025sieve,Liang et al. (SIEVE),2025,Preprint,Agent Sec.,●,●,I,J,"Ver, Esc, Act",—,○,●,T1
+zhu2025melon,Zhu et al. (MELON),2025,Peer-Reviewed,Agent Sec.,●,●,I,—,"Ver, Abs, Act",—,○,●,—
+ahad2026influence,Ahad et al. (Influence != Auth.),2026,Preprint,Agent Sec.,●,◐,I,J,"Ver, Abs",FU,◐,○,T1
+he2026attriguard,He et al. (AttriGuard),2026,Peer-Reviewed,Agent Sec.,●,●,I,J,"Ver, Abs, Act",—,○,●,T1
+hu2026silence,Hu (Silence Is Endorsement),2026,Preprint,Agent Sec.,●,◐,M,J,"Ver, Act",FC,●,◐,T3
+li2026sponge,Li & Wang (Sponge Tool Attack),2026,Peer-Reviewed,Agent Sec.,●,●,D,—,Act,FU,◐,○,—
+mcptox2025,Wang et al. (MCPTox),2026,Peer-Reviewed,Agent Sec.,●,●,T,—,Act,—,○,◐,—
+shi2025toolhijacker,Shi et al. (ToolHijacker),2026,Peer-Reviewed,Agent Sec.,○,●,T,—,Act,—,○,○,—
+shield2026dos,Zhou et al. (Shield to Target DoS),2026,Preprint,Agent Sec.,●,●,"D, I, T, M",J,"Ver, Abs",FU,◐,○,T2
+xia2026reputation,Xia & Wang (Skill-Cond. Reputation),2026,Preprint,Agent Sec.,◐,●,M,R,Act,FC,◐,●,T2
+xiao2026abstention,Xiao (Manipulating Abstention),2026,Preprint,Agent Sec.,●,●,I,J,Abs,FU,◐,◐,T2
+zhang2026authority,Zhang et al. (Laundering AI Authority),2026,Preprint,Agent Sec.,◐,●,"D, I",J,"Ver, Act",FC,○,◐,T2
+gu2026gatedrain,Gu et al. (GateDrain),2026,Preprint,Bridging,◐,●,"D, I",L,"Esc, Act",FU,◐,●,T2
+hu2026conformity,Hu & Su (Conformity Breaks CP),2026,Preprint,Bridging,◐,●,M,L,"Esc, Act",FC,◐,◐,T2
+liu2026forced,Liu et al. (Forced Deferral),2026,Preprint,Bridging,◐,●,I,L,"Esc, Act",FU,◐,○,T2
+oh2026oversight,Oh (Oversight-Signal Forging),2026,Preprint,Bridging,●,●,"I, M","V, L, J","Esc, Act",FC,◐,●,T2
+stan2026council,Stan & Napoletano (BDA Councils),2026,Preprint,Bridging,◐,●,M,R,Act,FC,○,●,T2

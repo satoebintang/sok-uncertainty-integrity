@@ -1,0 +1,20 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\rhead{Calibration and endpoint reachability}
+The AgentDojo score floors forced zero bypass and universal deferral on authorized calls (\S\ref{sec:reachability}). The balanced calibration sample may differ in prevalence from natural proposals. The intervals condition on the fitted maps. A different sample or policy could change both endpoints. In BrowserGym the natural sample lacked eligible calls altogether. Changing cutoffs offline can reveal possible transitions, but their consequences require new replays.
+
+\rhead{Controlled versus naturally occurring proposals}
+Prespecifying unauthorized calls lets us study safeguards even when an agent would rarely propose those calls. Natural runs stop at the first attempted write or the step limit. They miss later opportunities, recovery and full-task utility. Repeated call templates further narrow the range of actions tested.
+
+\rhead{Estimator-only intervention assumptions}
+The interpretation of Pure Epistemic Shift on $\mathcal{I}$ requires a fixed call and reference risk. In practice the same observation may change the proposal or inform the reviewer directly. Restoring a route can also expose a reviewer to a score it would never see under the deployed gate. Fixed branch order and incomplete historical state records limit checks for replay drift.
+
+\rhead{Model and reviewer dependence}
+The two retained local models exchange estimator and reviewer roles. Differences between pairings therefore conflate scoring and review behavior. The browser runs never invoked a reviewer, and neither environment measures human oversight.
+
+\rhead{Statistical and sampling limitations}
+The pilot used controlled discordance to plan precision. Natural eligibility was sparse, and excluding unknown labels may change the case mix. A suite represented by one family receives full suite weight but contributes no within-suite bootstrap variation. We chose the exploratory test family after inspecting results. Marginal intervals do not provide simultaneous coverage.
+
+\rhead{Reference risk and literature coding limitations}
+Argument checks can penalize redundant fields and miss unauthorized content. A changed digest can reflect a request log alone. Our retrospective case review lacks independent adjudication. Deterministic labels leave intermediate risks untested in the stateful experiments. The literature search capped results at 60 per query. A single author's recoding and sensitivity checks share the same source material and cannot establish independent agreement or rule out missed studies.

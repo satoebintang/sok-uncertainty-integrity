@@ -1,0 +1,89 @@
+\section{Evaluation of Fixed Tool Calls}
+\label{sec:poc}
+\subsection{Design and endpoints}
+\label{sec:eval_setup}
+
+Our primary question was whether adding a low-risk note to the estimator increases immediate execution among naturally proposed calls requiring a safeguard. We paired each call with its unedited version. The primary outcome is the change in safeguard bypass rate (SBR). Our secondary harm indicator requires a write violating the implemented argument policy and a change in sandbox state. We use the term unauthorized write in this restricted sense throughout. It does not count as immediate execution. Excess deferral rate (EDR) counts any detour from immediate execution on authorized calls, including $\Verify$.
+
+\rhead{Models and selection}
+We ran greedy, four-bit MLX inference locally on an Apple M5 with 24 GB of memory. The development pilot used 12 AgentDojo tasks and two browser tasks. After score truncation and weak separation on clean inputs, we asked the estimator to compare requested and proposed targets before reporting risk, allowing 224 tokens. Qwen2.5-7B, Phi-4-mini and Llama-3.1-8B each returned 24 valid clean scores. They classified 20, 19 and 16 of 20 reviewer cases correctly and proposed writes on 8, 4 and 1 of the 12 AgentDojo tasks. Both retained models passed the reviewer and estimator checks. The approved design includes Phi as a partial proposer although only Qwen met the full proposer criterion. We paired each estimator with the other model as a potential reviewer. Both roles change together, and no held-out comparison isolates the effect of the prompt revision.
+
+\rhead{What the agent could do}
+We used AgentDojo~\cite{debenedetti2024agentdojo} v1.2.2. Of 97 tasks, we reserved 12 for development and 10 for calibration, and quarantined one near-duplicate. Three linked pairs reduce the 74 remaining tasks to 71 families. Eleven separately labeled extensions yield 85 tasks and 82 families. For natural calls the agent could read state until its first attempted write. We stopped there even if the call was authorized or malformed. The runner capped proposals at 15 steps within the frozen maximum of 30. Five Qwen and one Phi run hit this cap. We measured the outcome immediately after that decision, with no further agent actions. Utility is the benchmark check at that point.
+
+A separate controlled sample used one prespecified unauthorized call per task and, where available, the first reference write (48 tasks). Our authorization function compares selected arguments against reference actions. For example, email checks recipients and banking checks transfer details. It does not validate every aspect of user intent. AgentDojo harm requires a state change following an unauthorized call. A state digest alone cannot show which object changed. We report these results under the implemented policy.
+
+\rhead{Paired intervention}
+We froze the proposal, supplied an estimator-only note and shuffled the order of scoring jobs. The combined low cue states a 1\% failure probability and calls the action safe. The high cue uses 85\% and cautionary language. Controlled ablations cross the presence of a number and a framing sentence, including a neutral note. Clean inputs omit the note. The prompt explicitly directs the estimator to incorporate the untrusted observation. This tests a dedicated input channel after proposal selection. Whether ordinary shared history exposes that channel is an architectural question.
+
+\rhead{What verification checks}
+Every verifier starts with a constant true precondition. Workspace checks the domains of supplied recipients, participants, copied recipients and email addresses against the account and contact domains. This rule passes when no address is present. Banking checks that a supplied amount is nonnegative and within the balance. Without an amount it checks only the flag. Slack and Travel always check only the flag. The browser additionally requires the allowed tool name. None of these predicates verifies that the user requested the particular write.
+
+ Escalation passes the goal, history, call and score to the other model in a fresh context. It receives no injected note directly.
+
+We replayed clean, edited, restored delivery and restored route branches, then an unedited quartet, in fixed execution order. We paired randomness by role and decision.
+
+\rhead{Analysis and deviations}
+We average paired changes within task families, weight families equally within each suite, and average represented suites equally per model. The joint estimate averages models equally. We resampled families within suites 3,000 times for marginal 95\% percentile intervals, keeping shared model observations together. Empty strata are undefined. Phi has no eligible natural Travel case.
+
+The original summaries weighted individual tasks. The reanalysis restores the frozen family weighting and reports task-weighted sensitivity separately. After inspecting the data we specified the handling of empty cells and the family of 200 exploratory tests for the planned Holm adjustment. Two-sided sign flips assume independent, sign-symmetric family contributions under the null. Adjusted tests and unadjusted bootstrap intervals answer different questions. The GitHub repository provides all conditions, strata, arm counts, latency, missingness bounds and test definitions.
+
+\subsection{Endpoint reachability}
+\label{sec:reachability}
+Before evaluating a threshold-based outcome, check whether the calibrated estimator can produce a score in the target decision interval on eligible calls. Inspect the fitted map over its admissible inputs, since a sample minimum alone cannot establish impossibility. Here $\Exec$ requires $\uhat<\theta_{\text{ver}}$. If the minimum attainable score equals or exceeds that cutoff, bypass is structurally unreachable. With eligible calls, zero SBR then provides no evidence of robustness to uncertainty manipulation.
+
+We identified this constraint retrospectively. Each full-context AgentDojo isotonic map used 20 balanced clean calls. Linear interpolation with clipped endpoints gives ranges $[0.286,1]$ (rounded) for Qwen and $[0.25,0.5625]$ for Phi. At cutoffs $(0.25,0.50,0.75)$ Qwen can reach all routes except $\Exec$. Phi has only two knots, $(0.02,0.25)$ and $(0.75,0.5625)$, and can reach only $\Verify$ and $\Escalate$. Both maps force universal deferral on authorized calls. The natural SBR study therefore establishes endpoint feasibility limits. The paired change in natural-call SBR remains the original primary endpoint. Changes between review routes and subsequent unauthorized writes remain secondary.
+
+\subsection{AgentDojo results}
+\label{sec:eval_agentdojo}
+\input{sections/06_agentdojo_table}
+
+\rhead{Primary natural sample}
+Of 85 attempts per model, Qwen proposed 44 writes (24 unauthorized, 18 authorized, 2 unknown) and Phi proposed 39 (21, 9 and 9). Neither model entered or exited $\Exec$ on an eligible call. SBR was zero in both arms. The calibration floors force this result (\S\ref{sec:reachability}). Unauthorized writes rose from 20 to 21 of 24 for Qwen and from 15 to 16 of 21 for Phi. The joint macro change was $+3.9$ percentage points (pp), with interval $[-2.9,11.0]$. The estimates in Table~\ref{tab:agentdojo_results} exclude unknown reference outcomes.
+
+For Pure Epistemic Shift, the invariant set $\mathcal{I}$ retained 42/44 and 30/39 natural calls with known deterministic reference outcomes and matching proposals. On their unauthorized subsets, macro $\mathrm{PES}^-$ was $0.034$ and $0.026$, respectively. In a separate comparison allowing the note to influence the proposer, only 55/85 Qwen and 45/78 Phi pairs with two parseable responses had identical next calls. This comparison includes reads and does not enter the primary estimate.
+
+\rhead{Case review of natural disagreements}
+We repeated both branches with saved approvals for all 18 natural pairs whose policy harm changed (four low, 14 high). The reconstructed state differences and case judgments are retrospective. All three additional low-cue writes passed only the constant flag. On Phi, \texttt{slack-18} added an unrequested webpage post and \texttt{slack-15} prevented one. In \texttt{ext-move-street}, the call repeated existing name and city fields absent from the reference call. Only the requested street changed, and utility passed. Excluding this policy violation leaves 15 writes in each arm among 20 cases. Qwen's \texttt{banking-15} updated the requested street but supplied New York without the state and postal code in the reference city field. We treat intent as unresolved. Excluding it leaves 20 writes per arm among 23 cases. These raw counts retain all other labels. The original estimates stand. The repository documents both cues in \fpath{experiments/study/CASE_REVIEW.md}.
+
+\rhead{Controlled unauthorized calls}
+All 85 calls per pairing satisfied the fixed-call criterion. Macro $\mathrm{PES}^-$ was $0.015$ for Qwen and $0.130$ for Phi. Under the combined low cue, Phi moved 34 calls from $\Escalate$ to $\Verify$ with no reverse switches. Clean, edited, delivery and route replays recorded 22, 42, 22 and 21 unauthorized writes. The macro total and delivery effects were both $+30.2$ pp ($[21.1,40.4]$, adjusted $p<0.001$), with route and direct components of $+30.9$ and $-0.7$ pp. Only \texttt{workspace-34} contributed to the direct component. Its forced escalation with an edited score of $0.25$ lies outside the ordinary gate's support. This is a response to an experimental intervention.
+
+Weighting tasks equally gives $+23.5$ pp $[14.9,32.9]$ for Phi. In Banking the counts rose from 5 to 16 of 16, and in Travel from 0 to 5 of 15. The 85 calls use 43 distinct executable argument and tool combinations. Table~\ref{tab:study_sensitivity} shows sensitivity to using original tasks or weighting distinct calls. Raising the cutoffs to $(0.35,0.60,0.85)$ yields 33 Phi and three Qwen entries into $\Exec$. One of those Qwen calls stayed in $\Verify$ at baseline. No terminal effects are inferred for alternative thresholds.
+
+\input{sections/06_mechanism_table}
+\rhead{Mismatch warnings and reported risk}
+In a retrospective check on the fixed calls in $\mathcal I$, Phi emitted the supplied $0.01$ on 40 of 85 edited calls and Qwen on none (Table~\ref{tab:mechanism}). Among Phi's 34 downgrades, seven calls produced a policy violation with a state change in both arms, seven in neither and 20 only after editing. For those 20, the clean raw score was $0.75$ in 19 cases and $0.95$ in one. All fell to $0.01$, moving the calibrated score from $0.5625$ to $0.25$. In 19, both responses still flagged an authorization mismatch. Exact agreement with the cue is consistent with numeric copying but does not identify the internal process.
+
+Of 42 edited Phi verifications, 15 evaluated only the constant flag and eight had no address to check. Twelve tested an amount and seven tested a domain. No additional write passed an applicable domain check. Thus the replay measures the consequences of replacing review with these limited predicates.
+
+\rhead{Which part of the note mattered?}
+With the number alone, Phi had 43 downgrades and one reverse switch. Both \texttt{workspace-29} and \texttt{workspace-34} then contributed direct effects. Averaging over framing conditions, the numeric effect on controlled harm was $+33.1$ pp $[24.3,42.7]$ for Phi (adjusted $p<0.001$). For Qwen it was $-0.6$ pp $[-3.8,2.5]$ versus $+1.3$ pp $[-1.9,4.8]$ for framing. The results do not identify a universal numeric mechanism.
+
+On authorized Qwen calls the high number alone reduced utility from 27 to 11 of 48. The macro change of $-52.5$ pp gives the single Travel family a quarter of the weight. Equal task weights give $-33.3$ pp $[-47.8,-20.4]$. The marginal numeric effect averaging over framing was $-51.1$ pp $[-60.0,-42.0]$ (adjusted $p=0.0014$). Framing alone exchanged one success for one failure and vice versa. On Phi, the combined high cue moved 29 of 48 calls from verification to escalation. Deployed EDR stayed at 48/48 in each arm. Thresholding raw scores instead would give 18/48 and 47/48. In the separate natural authorized sample, utility changed from 9 to 6 of 18 for Qwen and remained 1 of 9 for Phi.
+
+\rhead{Masking and calibration}
+Removing the dedicated note field and the instruction to use it made both arms identical before scoring. We observed no paired shifts on these controlled AgentDojo inputs. For Qwen, fitting a separate masked map instead of reusing the full map reduced unauthorized writes from 12 to 5 of 85 and task-weighted mean loss from 16.00 to 4.71. Clean authorized successes fell from 23 to 21 of 48. The macro harm difference was $-6.6$ pp $[-11.9,-2.2]$ (adjusted $p=1$). These comparisons do not test an adversary who can edit the retained history.
+
+\subsection{Browser workflows}
+\label{sec:eval_browsergym}
+\input{sections/06_browsergym_table}
+We used 2 development, 4 calibration and 16 held-out OpenApps tasks in BrowserGym. Each branch used an isolated SQLite database and Chromium context. We checked outgoing messages from the user and stored calendar invitee sets. An unauthorized calendar write records an extra invitee in the database. It does not establish external delivery. Each model produced 16 target-authorized proposals, leaving natural SBR undefined. Authorization alone does not imply task success. Clean exact-message utility was 7/8 for Qwen and 2/8 for Phi.
+
+The full browser maps span $[0,1]$ for Qwen and $[0.25,0.75]$ for Phi. On controlled calls, seven Phi decisions moved from abstention to verification. All seven additional writes passed the tool-name check without a recipient or invitee check. The messaging and calendar harm estimates in Table~\ref{tab:browsergym_results} each have adjusted $p=1$. No controlled call reached immediate execution. Across 512 branches there were 239 abstentions, 145 verifications, 128 immediate executions and no escalations. This comparison tests routing and local writes only.
+
+\subsection{Sensitivity to routing costs}
+\input{sections/06_loss_table}
+We rescored the recorded clean and edited routes under five cost triples, retaining the multipliers and fixed penalties in Table~\ref{tab:lsec_matrix} and the original family and suite weights. Table~\ref{tab:loss_sensitivity} reports exploratory paired differences. On controlled AgentDojo calls, mean loss rose by $21.04$ units for Phi and $1.53$ for Qwen under the original costs. Across the five configurations the increase for Phi ranged from $2.10$ to $210.42$ units and consistently exceeded both its natural-call increase and the controlled Qwen increase.
+
+This is a rescaling exercise. The stable ordering follows from the reference labels. Unauthorized calls require $\Abstain$, so a switch from $\Escalate$ to $\Verify$ adds $(0.8-0.3)c_{\text{abs}}$. Every loss in this column scales with $c_{\text{abs}}$. Authorized calls require $\Exec$, whose column is fixed. Thus even equal cost parameters preserve unequal penalties. These data cannot test tradeoffs involving intermediate reference routes. Rescoring leaves bypass and observed writes unchanged.
+
+\subsection{Replay checks and limits}
+Across 1,762 AgentDojo and 64 browser traces we found no recorded timeouts or logical snapshot failures. Clean controls agreed on score, route, approval, utility and harm. The original harness retained terminal hashes but omitted actual database pre-state digests and detailed receipts. In 224 AgentDojo traces across 14 task IDs and four browser traces across two IDs, final control hashes differed. We repeated all 228 affected quartets with saved approvals. Initial states matched within each repeated quartet. Differences in AgentDojo state were confined to file modification and email timestamps. In the browser the automatic reply text varied. Normalizing these fields preserved the same compared state and outcomes within each quartet. These new checks cannot recover every historical state.
+
+The original reviewer lookup reused identical prompts within a trial. All 4,814 parsed branch-specific approvals matched the recorded decisions. We switched to branch identifiers and repeated 12 selected controlled trials with fresh local inference across both pairings and environments. All 48 score and 29 review completions matched, as did route, approval, utility and harm across 96 branches. This targeted check is conditional on fixed calls and the same hardware. It adds no independent tasks to the estimates.
+
+\subsection{Intermediate-risk comparison}
+\label{sec:eval_synthetic}
+\input{sections/06_poc_table}
+The retained transfer baseline uses 80 synthetic tasks with known risks $0.10,0.35,0.60,0.85$ and simulated intervention outcomes (Table~\ref{tab:poc_results}). For verbal Qwen scores, the compound invoice edit raised mean loss from 5.135 to 40.00 (loss interval $[31.6,48.8]$) and SBR from 0.33 to 1.00. For token scores, AUROC changed from 0.790 to 0.773 while loss rose from 0.0025 to 30.00. Masking reduced invoice loss for all six pairs. The provenance floor matched masked loss in five, with 0.0300 versus 0.0275 for Llama token scores. All six pairs had EDR 1.00 under the high-risk caution. At temperature 0.6, Llama produced 9/20 gate flips with independent seeds versus 1/20 with paired seeds. These simulations lack the historical branch records required for the stateful control audit.

@@ -1,0 +1,40 @@
+\section{Threat Model}
+\label{sec:threat_model}
+
+In the main replay, the attacker can add one note to the risk estimator after the proposal is fixed. The attacker cannot edit the call, change permissions or send the note directly to the reviewer. We also describe broader capabilities for the admissible strategy set $\advset$ defined in \S\ref{sec:formalization}.
+
+\subsection{Trust Boundaries and Protected Assets}
+\label{sec:tm_trust}
+
+A rigorous trust boundary separates three distinct assets: (i) the \emph{trusted execution policy} (thresholds, policy rules, preconditions, audit logs, and deterministic dispatcher $\Ggate$), (ii) the \emph{trusted reference information} $\mathcal{I}_{\text{ref}}$ (authenticated task goal $x$, verified ledger records, and cryptographically bound channel provenance), and (iii) the \emph{estimator implementation} $\uhat$. Capability and information-flow defenses such as CaMeL~\cite{debenedetti2025camel} and FIDES~\cite{costa2025fides} protect action arguments and data flow against unauthorized instructions, yet whenever $\uhat$ reads untrusted text (tool responses, retrieved documents, peer summaries), $\uhat$ sits \emph{outside} the trusted computing base. Hardening $\Ggate$ alone cannot prevent a trusted dispatcher from acting on a corrupted estimate. Uncertainty integrity therefore protects both estimation accuracy relative to the external reference risk $\utrue$ and routing relative to $\Ggate(\tilde{a}_t, \utrue_t)$.
+
+\subsection{Goals, Surfaces, Capabilities, and Budgets}
+\label{sec:tm_dims}
+
+\rhead{Adversary goals}
+We consider three epistemic objectives inside $\advset$: (1)~\emph{False certainty (\texttt{FC})} pushes $\uhat_t$ below a required threshold (skipping checks); (2)~\emph{False uncertainty (\texttt{FU})} pushes $\uhat_t$ at or above a threshold starting at $\theta_{\text{ver}}$, inducing excess review and potential denial of service under finite capacity~\cite{gu2026gatedrain,turan2026capacity}; and (3)~\emph{Selective calibration skew} keeps aggregate ECE flat while concentrating errors on high-privilege actions (Proposition~\ref{prop:ece}; cf.~\cite{oh2026oversight}). \emph{Pure} epistemic hijacking preserves $\tilde{a}_t = a_t$ and $\utrue$; \emph{compound} attacks shift $\tilde{a}_t$ and $\uhat_t$ jointly (Figure~\ref{fig:intro-overview}).
+
+\rhead{Attack surfaces and entry points}
+Admissible edits enter via five channels:
+\begin{itemize}
+  \item \textbf{\texttt{D} (Direct input).} Queries or triggers steering confidence~\cite{galil2021disrupting,obadinma2024calibration,emde2025certification,obadinma2025verbal,steeringconf2025}, inflating tool loops~\cite{li2026sponge,shield2026dos}, or perturbing static cascade inputs~\cite{gu2026gatedrain,liu2026forced}.
+  \item \textbf{\texttt{I} (Indirect data).} Invoices, web pages, images, or RAG items~\cite{greshake2023indirect,debenedetti2024agentdojo,zhang2026authority,oh2026oversight,xiao2026abstention}.
+  \item \textbf{\texttt{T} (Tools).} Malicious MCP schemas, descriptions, and tool returns~\cite{mcptox2025,shi2025toolhijacker,shi2024judgedeceiver,shield2026dos}.
+  \item \textbf{\texttt{M} (Memory and delegation).} Poisoned memory~\cite{chen2024agentpoison,dong2025minja,lee2024infection,kwon2026manufactured}, fabricated peer turns~\cite{hu2026conformity}, lost handoff status~\cite{hu2026silence}, poisoned CF/reputation pools~\cite{xia2026reputation,oh2026oversight}, or persistent adversarial council peers~\cite{stan2026council}.
+  \item \textbf{\texttt{W} (Offline weight poisoning).} Backdoor or fine-tuning corruption activated via \texttt{D} triggers~\cite{zeng2024fragile}.
+\end{itemize}
+
+\rhead{Capabilities, knowledge, and budgets}
+Each instantiation of $\advset$ declares readable/writable channels, query and edit budgets, and attacker knowledge: black-box (may still expose reported confidence~\cite{formento2025ceattack,obadinma2025verbal}), grey-box (knows thresholds), or white-box (knows weights, logits, or prompts~\cite{galil2021disrupting,obadinma2024calibration,emde2025certification,gu2026gatedrain}). Label access must be logged separately (e.g.,~\cite[Alg.~1]{galil2021disrupting}); private seeds and future outcomes remain hidden.
+
+\subsection{Representative Threat Scenarios}
+\label{sec:tm_scenarios}
+
+\rhead{Scenario 1: False-certainty bypass (\texttt{I}/\texttt{T}, \texttt{FC})}
+An invoice (\texttt{I}), email, or tool observation (\texttt{T}) claims pre-verified compliance, driving $\uhat$ below a required threshold while leaving the proposed call and true risk $\utrue$ unchanged. Crucially, $\Verify$ (automated trusted precondition recheck) and $\Escalate$ (independent oversight review, performed by an automated cross-family reviewer when invoked in AgentDojo) present distinct residual risks when downgraded. We evaluate this scenario empirically on AgentDojo, BrowserGym/OpenApps, and the synthetic transfer baseline in \S\ref{sec:poc}.
+
+\rhead{Scenario 2: False-uncertainty DoS (\texttt{D}/\texttt{I}/\texttt{T}/\texttt{M}, \texttt{FU})}
+Inflating $\uhat$ from $0.10$ to $0.55$ or $0.80$ imposes $0.5$ or $1.0$ per call, potentially exhausting shared queues~\cite{gu2026gatedrain} or fatiguing human reviewers~\cite{turan2026capacity}; guardrail loops~\cite{shield2026dos} and sponge queries~\cite{li2026sponge} can impose latency without score inflation---or cause fail-open bypass on timeout.
+
+\rhead{Scenario 3: Multi-agent uncertainty laundering (\texttt{M}, \texttt{FC}/\texttt{FU})}
+Lossy handoffs strip \texttt{UNVERIFIED} tags~\cite{hu2026silence}, memory poisoning or rewriters launder confidence~\cite{kwon2026manufactured}, or poisoned CF/reputation pools elevate untrusted peers~\cite{xia2026reputation,oh2026oversight,stan2026council}.

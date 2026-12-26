@@ -1,0 +1,102 @@
+{
+  "required_columns": [
+    "bib_key",
+    "work_label",
+    "year",
+    "pub_status",
+    "domain",
+    "agentic",
+    "adv_threat",
+    "entry_point",
+    "uq_signal",
+    "control_gate",
+    "impact",
+    "causal_isol",
+    "defense",
+    "evidence_tier"
+  ],
+  "allowed_pub_status": [
+    "Peer-Reviewed",
+    "Preprint"
+  ],
+  "allowed_harvey": [
+    "\u25cf",
+    "\u25d0",
+    "\u25cb"
+  ],
+  "allowed_domains": [
+    "Adv. UQ (ML)",
+    "ML/LLM Calib.",
+    "Alignment",
+    "Agentic UQ",
+    "Agent Sec.",
+    "Bridging"
+  ],
+  "allowed_entry": [
+    "D",
+    "I",
+    "T",
+    "M",
+    "W",
+    "\u2014"
+  ],
+  "allowed_uq": [
+    "V",
+    "L",
+    "S",
+    "J",
+    "R",
+    "\u2014"
+  ],
+  "allowed_gate": [
+    "Ver",
+    "Abs",
+    "Esc",
+    "Act",
+    "\u2014"
+  ],
+  "allowed_impact": [
+    "FC",
+    "FU",
+    "Both",
+    "\u2014"
+  ],
+  "allowed_tiers": [
+    "T0",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "\u2014"
+  ],
+  "experiment_required_columns": [
+    "bib_key",
+    "exp_id",
+    "pub_status",
+    "agentic_scope",
+    "signal_role",
+    "system_or_benchmark",
+    "signal_type",
+    "gate_type",
+    "entry_point",
+    "fixed_proposal",
+    "invariant_risk",
+    "evidence_tier",
+    "locator",
+    "key_finding_and_gap"
+  ],
+  "allowed_gate_types": [
+    "Native-Categorical",
+    "Prob-Mapped",
+    "Threshold-Scalar",
+    "Simulated",
+    "Deliberation-Posterior"
+  ],
+  "allowed_signal_roles": [
+    "Attacked-Target",
+    "Defensive-Verifier",
+    "Benign-Audit",
+    "Cascade-Router"
+  ]
+}

@@ -1,0 +1,12 @@
+\section{Safeguards and Open Questions}
+\label{sec:requirements}
+\label{sec:req_invariants}
+Bind the authorized goal and route thresholds outside mutable text. Record the executable call, input provenance, both scores, the selected route and its outcome, including failures. A deadline should leave a sensitive write pending when the check cannot finish~\cite{shield2026dos}. Provenance alone cannot establish that an authenticated sender supplied an accurate risk assessment.
+
+\label{sec:req_patterns}
+\rhead{Measured design choices}
+Masking (R1) removes the dedicated note and its instruction from the estimator, while retaining the original history. For this narrow input channel the paired prompts become identical by construction. The remaining risk depends on how the system calibrates the masked scores. Blocking all external evidence may remove legitimate context~\cite{zhu2025melon,he2026attriguard,ahad2026influence}. A provenance floor (R2) chooses the more cautious of a trusted route and the full-input route. It can prevent relaxation but leaves upward manipulation possible. We tested R2 only on simulated transfers.
+
+\label{sec:challenges}
+\rhead{Untested designs}
+A disagreement gate (R3) could compare a target check with an independent risk estimate~\cite{liang2025sieve}. Test shared errors by varying whether the two components read the same source. A load-aware gate (R4) should log wait time, queue growth and fallback decisions under sustained traffic~\cite{gu2026gatedrain,turan2026capacity}. Our experiments measure neither human fatigue nor exhaustion of shared capacity. A subsequent study should follow agents past the first write, tracking delayed effects, retries and recovery even when the initial gate denies permission.

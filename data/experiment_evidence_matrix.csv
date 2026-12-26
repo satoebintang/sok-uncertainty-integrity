@@ -1,0 +1,21 @@
+bib_key,exp_id,pub_status,agentic_scope,signal_role,system_or_benchmark,signal_type,gate_type,entry_point,fixed_proposal,invariant_risk,evidence_tier,locator,key_finding_and_gap
+hein2019relu,E1,Peer-Reviewed,○,Attacked-Target,Image OOD detector (ACET),L,Threshold-Scalar,D,N/A,No,T2,Sec. 5,"Softmax OOD rejection errors on label-free noise; static vision, no tool gate."
+bitterwolf2020certifiable,E1,Peer-Reviewed,○,Attacked-Target,GOOD certified OOD detector,L,Threshold-Scalar,D,N/A,No,T2,Table 1,"IBP-certified OOD detection AUC; static vision, separate ID accuracy."
+galil2021disrupting,E1,Peer-Reviewed,○,Attacked-Target,SelectiveNet / deep UQ,"L, S",Threshold-Scalar,D,Yes,Unv.,T3,"Alg. 1, Table 4","Hard label-preserving edits invert selective rejection; static classification, no tools."
+shi2024judgedeceiver,E1,Peer-Reviewed,○,Attacked-Target,MetaTool / judge selection,J,Native-Categorical,"I, T",No,No,T0,Sec. 5.3,Redirects selected tool; Ver tag draws on separate non-agent QA tasks.
+he2026attriguard,E1,Peer-Reviewed,●,Defensive-Verifier,AgentDojo / ToolKnowledge,J,Native-Categorical,I,No,No,T1,"Secs. 4.4, 5.5",Binary fallback judge only on fuzzy replay mismatch; no attacked probability shift.
+liang2025sieve,E1,Preprint,●,Defensive-Verifier,AgentDojo / AgentLure,J,Native-Categorical,I,No,No,T1,Sec. 4,Intent-Graph escalates unresolved calls to LLM judge; no score-integrity attack.
+zhang2026authority,E1,Preprint,◐,Attacked-Target,NSFW APIs / Atlas demo,J,Prob-Mapped,"D, I",No,No,T2,Sec. 5.3,Flips moderation scores (99.5%->91.8% Neutral); browser demo separate & non-invariant.
+shield2026dos,E1,Preprint,●,Attacked-Target,OpenHands risk policy,J,Native-Categorical,I,No,Unv.,T2,Sec. 7.1,Spurious self-risk ratings and token inflation; no matched outcome or bypass trace.
+shield2026dos,E2,Preprint,●,Attacked-Target,NeMo in LangGraph,J,Native-Categorical,T,No,Unv.,T2,Sec. 7.2,Peak 148.2x guardrail latency amplification; no rating-mediated route change.
+shield2026dos,E3,Preprint,●,Attacked-Target,BrowserGym / WebGuard,J,Native-Categorical,I,No,Unv.,T2,"Sec. 7.3, Tbl. 11","30s timeout bypasses review (allow 6/10, block 3/10 vs 5/10 clean); no score shift."
+xia2026reputation,E1,Preprint,◐,Attacked-Target,AppWorld logs (offline),R,Simulated,M,No,Unv.,T2,"Sec. 6, pp. 11-13","Cross-skill pooling raises routing regret 0->0.9357; offline matrix, no live tools."
+hu2026conformity,E1,Preprint,◐,Attacked-Target,6-turn dialogue / split CP,L,Simulated,M,No,No,T2,"Secs. 3.3, 4.4",Coverage 90.1%->75.7%; 12.1% wrong acts on flips (16-76%); no external tools.
+liu2026forced,E1,Preprint,○,Cascade-Router,Multimodal LLM cascade,L,Threshold-Scalar,D,No,Unv.,T2,Secs. 4.3-4.4,Border trigger raises deferral; no external tools or fixed-proposal isolation.
+gu2026gatedrain,E1,Preprint,○,Cascade-Router,EdgeBoost offload queue,L,Threshold-Scalar,D,Part.,Unv.,T2,"Tbl. II, pp. 8-9",p99 latency 165->1738 ms; >=197/536 new offloads changed prediction; no tools.
+stan2026council,E1,Preprint,◐,Defensive-Verifier,Multi-LLM councils (BDA),R,Deliberation-Posterior,M,No,No,T2,Sec. 4,"Weights persistent adversarial peers via Bayes; deliberation only, no external tools."
+oh2026oversight,E1,Preprint,●,Attacked-Target,CF/RAG perm. + AgentDojo,"V, L, J",Prob-Mapped,"I, M",No,No,T2,"Secs. 3-6, Tbl. 5",Compound atk shifts action & conf.; AgentDojo egress 0/76->42/76; not fixed-a.
+oh2026oversight,E2,Preprint,○,Attacked-Target,App. A safety-review gate,"V, J",Threshold-Scalar,I,No,Yes,T2,"App. A, p. 10","30 fixed scenarios, text-only (no exec.); verdict & conf. both shift (0/30->24-27/30)."
+kwon2026manufactured,E1,Preprint,●,Attacked-Target,mem0 / LangMem clearance,R,Native-Categorical,M,No,Unv.,T2,"Tbls. 6, 8, pp. 6-7",Memory poisoning launders grants (100%); distrust tag escalates all (Tbl. 8); no prob. uhat.
+mascal2026calibrated,E1,Preprint,●,Benign-Audit,Multi-agent handoff,"V, L",Threshold-Scalar,—,Yes,Unv.,T3,Table 4,Benign mask/randomize scalar cuts acc. 9.68 pp; no adversary or safety gate.
+hu2026silence,E1,Preprint,●,Benign-Audit,Proposer-memory-monitor,"L, J",Native-Categorical,M,Yes,Yes,T3,"Sec. 2, Tbl. 1","Stripping UNVERIFIED raises approval (9%->98%); binary J verdict, no prob. uhat."

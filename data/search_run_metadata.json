@@ -1,0 +1,17 @@
+{
+  "cutoff": "2026-12-22",
+  "max_per_query": 60,
+  "existing_arxiv_count": 64,
+  "existing_title_count": 87,
+  "raw_hits_by_query": {
+    "arXiv:Q1_adv_uq": 57,
+    "arXiv:Q2_agentic_uq": 53,
+    "arXiv:Q3_agent_sec": 58,
+    "OpenAlex:Q1_adv_uq": 60,
+    "OpenAlex:Q2_agentic_uq": 60,
+    "OpenAlex:Q3_agent_sec": 60
+  },
+  "duplicates_or_existing": 31,
+  "new_unique_candidates": 317,
+  "errors": []
+}

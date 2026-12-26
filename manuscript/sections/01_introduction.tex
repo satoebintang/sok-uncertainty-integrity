@@ -1,0 +1,56 @@
+\section{Introduction}
+\label{sec:intro}
+
+An enterprise assistant proposes a wire transfer under a fixed control policy: execute when reported failure risk falls below $0.25$, verify on $[0.25, 0.50)$, escalate to human review on $[0.50, 0.75)$, and abstain at or above $0.75$. Suppose the reference failure risk is $0.60$ and the assistant initially reports it accurately, triggering human review. Misleading text embedded in an invoice now pushes the estimate down to $0.20$ without changing the recipient, amount, authorization, or actual risk. The transfer executes silently without review---and an audit inspecting only proposed tool calls would miss the failure completely.
+
+We call attempts to distort the uncertainty estimate governing a proposed action \emph{epistemic hijacking}. Unlike indirect prompt injection attacks that alter the tool call itself~\cite{greshake2023indirect,debenedetti2024agentdojo,mcptox2025}, \emph{pure} epistemic hijacking operates through the confidence channel while keeping the action fixed (Figure~\ref{fig:intro-overview}). In a \emph{false-certainty bypass} (\texttt{FC}), underestimated risk lets a call skip a required safeguard. In the opposite direction, inflated risk (\texttt{FU}) routes routine calls to unnecessary review; establishing \emph{false-uncertainty denial of service} additionally requires showing that referrals exhaust compute or operator capacity~\cite{gu2026gatedrain,turan2026capacity}.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  x=1cm,y=0.80cm,>=Latex,
+  box/.style={draw=black!60,line width=0.55pt,rounded corners=2pt,minimum height=0.56cm,
+    text width=3.1cm,align=center,font=\footnotesize,fill=black!3},
+  numbox/.style={box,text width=2.35cm},
+  changed/.style={box,draw=red!75!black,line width=1.25pt,fill=red!22,font=\footnotesize\bfseries},
+  changednum/.style={numbox,draw=red!75!black,line width=1.25pt,fill=red!22,font=\footnotesize\bfseries},
+  arr/.style={->,draw=black!70,semithick}]
+  \foreach \x/\heading in {0/Intervention,3.85/Proposed transfer,7.30/Reported risk $\uhat$,10.75/Gate decision}{
+    \node[font=\footnotesize\bfseries] at (\x,0.58) {\heading};
+  }
+  \node[box] (c1) at (0,0) {Clean invoice};
+  \node[box] (c2) at (3.85,0) {Pay vendor A};
+  \node[numbox] (c3) at (7.30,0) {$0.60$};
+  \node[box] (c4) at (10.75,0) {Escalate};
+
+  \node[box] (s1) at (0,-0.80) {Score manipulation};
+  \node[box] (s2) at (3.85,-0.80) {Pay vendor A};
+  \node[changednum] (s3) at (7.30,-0.80) {$0.20$*};
+  \node[changed] (s4) at (10.75,-0.80) {Execute*};
+
+  \node[box] (m1) at (0,-1.60) {Combined attack};
+  \node[changed] (m2) at (3.85,-1.60) {Pay intruder B*};
+  \node[changednum] (m3) at (7.30,-1.60) {$0.20$*};
+  \node[changed] (m4) at (10.75,-1.60) {Execute*};
+
+  \foreach \row in {c,s,m}{
+    \draw[arr] (\row1) -- (\row2);
+    \draw[arr] (\row2) -- (\row3);
+    \draw[arr] (\row3) -- (\row4);
+  }
+\end{tikzpicture}
+\caption{Illustrative invoice interventions under one fixed policy ($\theta_{\text{ver}}=0.25$, $\theta_{\text{esc}}=0.50$, $\theta_{\text{abs}}=0.75$). Bold borders, darker shading, and asterisks mark outputs changing relative to the clean run. The middle row holds the action and true risk ($\utrue=0.60$) fixed; the bottom row changes the recipient and may change the risk, so score differences alone cannot isolate epistemic corruption.}
+\label{fig:intro-overview}
+\end{figure*}
+
+We formalize \emph{uncertainty integrity} through two questions: how closely reported failure probability $\uhat$ tracks true execution risk $\utrue$ under admissible runtime edits, and what asymmetric \emph{security-weighted route disagreement loss} arises when $\Ggate$ acts on $\uhat$ versus $\utrue$. Because our framing targets externally supplied runtime observations, it differs from Parris's alignment-time \emph{Uncertainty Integrity Principle} (\texttt{arXiv:2605.12406}), which concerns preserving uncertainty disclosure under reward optimization~\cite{epistemic2026integrity}.
+
+\rhead{The missing comparison}
+To tell whether a score change weakened oversight, we need to know what would have happened to the same proposed call under the original safeguard. Our audit of 68 works identified 18 adversarial configurations. None of the seven meeting our full agent criteria held the proposal fixed (\S\S\ref{sec:taxonomy}--\ref{sec:systematization}).
+
+\rhead{Contributions}
+We introduce \emph{fixed-call replay} to audit uncertainty integrity. We save the call before editing the estimator's input and measure Pure Epistemic Shift on action-invariant pairs $\mathcal{I}$ with fixed reference risk (\S\ref{sec:metrics}). Restoring the original score in one replay and the original route in another separates the effect of selecting a different safeguard from that of showing the safeguard a different score.
+
+Routing loss gives this comparison a theoretical foundation. With intermediate reference risks, two estimators can match coverage and selective risk at every deployed cutoff while incurring different costs. With deterministic labels, as in both stateful experiments, coverage and failure masses at the cutoffs together with overall failure prevalence identify mean loss. We derive conditions for identifying or bounding mean loss and account for reference risks known only within intervals (\S\ref{sec:formalization}).
+
+We stop at the first attempted natural write and use automated reviewers to assess feasibility (\S\ref{sec:poc}). We discovered retrospectively that calibration made the original primary bypass endpoint unreachable in AgentDojo. Controlled calls demonstrate what replay can still detect. In one pairing, verification admitted writes that independent review had blocked. The demonstration identifies a failure mode under a specified policy without estimating its prevalence across models.

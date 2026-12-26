@@ -1,0 +1,124 @@
+\section{Routing Loss Examples and Proofs}
+\label{app:sep_examples}
+
+\rhead{Cancellation at zero ECE}
+Give deterministically failing and succeeding proposals equal mass ($0.5$ each). Let $\uhat$ be exact on unmarked clean histories, and allow one shared edit appending an irrelevant marker on which $\uhat$ outputs $0.5$ for both groups. ECE is zero both before and after attack for every binning because signed residuals ($+0.5, -0.5$) cancel inside the sole occupied attacked bin. Under thresholds $(0.6, 0.7, 0.8)$, $\Ggate$ executes every call while the reference abstains on failures---yielding mean loss $C/2$ and directional errors of $0.5$ in both directions.
+
+\rhead{Strategy supremum versus per-history optimum}
+In Definition~\ref{def:control_ui}, the supremum selects one feasible strategy over $\mathcal{D}$. If two equally likely histories admit two fixed attacks causing unit loss on different histories (zero on the other), the worst single strategy averages $0.5$. Selecting the worse attack separately per history yields $1.0$, achievable only if an admissible strategy distinguishes those histories and adapts.
+
+\rhead{Multi-route cost non-identifiability (Proposition~\ref{prop:multiroute})}
+Take four equally likely histories with true risks $(0, 0.50, 0.50, 1.0)$ under thresholds $(0.25, 0.50, 0.75)$ and Table~\ref{tab:lsec_matrix} costs ($c_{\text{ver}}=10, c_{\text{esc}}=50, c_{\text{abs}}=100$):
+\begin{itemize}
+  \item \emph{Run~A:} report $0.20$ on $(0, 1.0)$ ($\Exec$) and $0.60$ on $(0.50, 0.50)$ ($\Escalate$).
+  \item \emph{Run~B:} swap the pairs, executing $(0.50, 0.50)$ and escalating $(0, 1.0)$.
+\end{itemize}
+Both runs cover half the calls below $0.25$ and below $0.50$. They cover all calls below $0.75$. The mean failure risk below each cutoff is $0.50$ in both runs. Yet mean disagreement loss is $100/4 = 25$ (Run~A) versus $(50+50+0.5+30)/4 = 32.625$ (Run~B). (Under the simpler two-route shift on equally likely deterministic successes and failures, moving the failing score from $0.30$ to $0.60$ leaves binary execution, coverage $0.5$, and selective risk $0$ identical while lowering mean loss from $40$ to $15$.)
+
+\rhead{Deterministic-risk exception (Proposition~\ref{prop:multiroute})}
+When reference risks are deterministic ($\utrue \in \{0,1\}$ almost surely) with the stated execution law, the true-risk reference emits only $\Exec$ or $\Abstain$. Recovering both route frequencies $p_g$ and route-failure joint masses $\mathbb{P}(g_t=g, \utrue_t=1)$ across all four routes (including $\Abstain$, needed whenever $\Lsec(\Abstain,\Exec)>0$) in general uses three summaries under common thresholds, though special supports can require fewer. Use (i)~cumulative coverage at all three cutoffs, (ii)~cumulative failure masses (or selective risks) at all three cutoffs, and (iii)~overall failure prevalence $\mathbb{P}(e=1)$. Differencing successive cumulative coverages yields $p_g$ (with $p_{\Abstain} = 1 - \text{cov}(\theta_{\text{abs}})$), and differencing cumulative failure masses (using overall prevalence for $\Abstain$) yields failures per route, uniquely determining $\mathbb{E}[\Lsec(g_t, g_t^*)]$. Intermediate stochastic risks break this reconstruction because equal mean risks conceal distinct reference routes.
+
+\rhead{Full proof and scope of Proposition~\ref{prop:finite_horizon}}
+The stopped sum equals $\sum_{t=1}^T\mathbf1\{R_t\}L_t$, with zero contribution on unreached steps. Taking expectations gives Eq.~\eqref{eq:prop6_decomp} and $\sum_t q_t=\mathbb E_{\advdelta}[T_{\text{stop}}]\le T$. Apply the directional margin argument to each reached law. For Eq.~\eqref{eq:prop6_cal}, the assumed outcome law and calibration give $\mathbb E_{\advdelta}[\utrue_t\mid g_t=g,R_t]=\bar u_{t,g}$ by iterated expectation. Apply Proposition~\ref{prop:positive}(b) and weight by $q_t$. Predictable continuation alone is insufficient. A fair prior bit omitted from a reduced history could determine both continuation and the next potential failure, changing conditional risk from $1/2$ to $1$. At $T=T_{\text{stop}}=1$ almost surely, the fixed-strategy loss recovers the single-step expectation. Take the supremum over strategies for Definition~\ref{def:control_ui}. Even perfect routing from step two onward cannot undo an irreversible unauthorized write at step one.
+
+\rhead{Full proof of Proposition~\ref{prop:imperfect_ref}}
+On $\mathcal{E}$, $\utrue_i \in [u_{i,L}, u_{i,U}] \implies g_i^* = \Ggate(a_i, \utrue_i) \in \mathcal{G}_i^*$, giving Part~(1); sharpness over $\prod_{i=1}^N [u_{i,L}, u_{i,U}]$ chooses $\utrue_i$ achieving $\underline{L}_i$ or $\overline{L}_i$ independently per step. Part~(2) follows from right-continuity of Eq.~\eqref{eq:gate}: a non-degenerate interval with $u_{i,L} < \theta \le u_{i,U}$ intersects at least two route intervals (whereas $u_{i,L} = u_{i,U} = \theta$ yields $|\mathcal{G}_i^*| = 1$). Under distinct cutoffs $(0.25, 0.50, 0.75)$ and Table~\ref{tab:lsec_matrix}, an arbitrarily narrow interval crossing $\theta_{\text{ver}}, \theta_{\text{esc}}, \theta_{\text{abs}}$ gives $\mathcal{G}_i^*$ equal to $\{\Exec,\Verify\}$, $\{\Verify,\Escalate\}$, or $\{\Escalate,\Abstain\}$, jumping $\overline{L}_i - \underline{L}_i$ for $g_i=\Exec$ by $10, 40, 50$ respectively. For Part~(3), let $a_1 \in \{0,\dots,A_1\}$ and $a_0 \in \{0,\dots,A_0\}$ count executed and guarded ambiguous steps assigned to $\utrue_i \ge \theta_{\text{ver}}$. Whenever $D+a_1+a_0 > 0$, $\text{SBR}(a_1,a_0) = (K+a_1)/(D+a_1+a_0)$. For $D > 0$, the denominator is strictly positive everywhere; fixing $a_1$, $\text{SBR}$ is non-increasing in $a_0$ (min at $A_0$, max at $0$); since $K \le D$ gives $D+a_0 \ge K$ automatically, $\frac{d}{da_1}\text{SBR} = (D+a_0-K)/(D+a_1+a_0)^2 \ge 0$, yielding Eq.~\eqref{eq:prop7_sbr}. For $D=0$ (so $K=0$), $(a_1,a_0)=(0,0)$ yields $0/0$ (undefined); conditional on $a_1+a_0 \ge 1$, $\text{SBR}=a_1/(a_1+a_0)$ has sharp bounding interval $\{0\}$ ($A_1=0<A_0$), $\{1\}$ ($A_0=0<A_1$), or $[0,1]$ ($A_0,A_1>0$). Interchanging $\Exec$ and $\succ\Exec$ and safe vs.\ eligible counts yields symmetric sharp finite-sample bounds $M/(S+A_1) \le \text{EDR}^* \le (M+A_0)/(S+A_0)$ for $S > 0$ definitely safe steps ($M$ deferred). For $S=0$, EDR is undefined when no ambiguous steps count as safe. Otherwise its bounding interval is $[0,1]$ for both types, $\{1\}$ for guarded-only and $\{0\}$ for executed-only. If $A=0$, a zero definite denominator leaves that rate undefined in every assignment. These intervals describe extrema. For example, $D=0$ and $A_0=A_1=1$ allow only $0,1/2,1$ when SBR exists. The script \fpath{tools/verify_theory_and_examples.py} checks numerical examples.
+
+\section{Evaluation Details and Attribution Counterexamples}
+\input{sections/app_study_sensitivity_table}
+\label{app:eval_details}
+
+\rhead{Cohort shifts from missing scores}
+On two equally weighted steps, let $\advdelta_0$ cost $(0,0)$ and strategy $A$ cost $(100,0)$ (suite max $50$). Adding strategy $B$, which times out on step~1 and costs $1$ on step~2, appears to lower the max to $1$ on $B$'s subset---whereas on common scored step~2 the max actually rises from $0$ to $1$. Compute scalar loss on the common scored intersection; report availability over all $N$ attempts separately.
+
+\rhead{Reference-decision bias near thresholds}
+If true risk is $0.50$ in both arms with reported scores $0.50$ (clean) and $0.49$ (edit), the true reference is $\Escalate$ (costs $0$ vs.\ $30$). If an empirical estimate lands just below $0.50$, the gate switches to $\Verify$ (costs $0.2$ vs.\ $0$). For any odd number of independent Bernoulli trials at $0.50$, symmetry puts the sample mean below $0.50$ half the time---so the probability of picking the wrong winner stays $1/2$. Exact Bonferroni-adjusted binomial intervals expose such unresolved ties.
+
+\rhead{Noise-coupling sign reversal in PES}
+Take two equal task types with true risks $0.25$ and $0.75$. Start with exact scores and perturb them to $0.01$ and $0.79$ (matched-failure contributions $+0.24, -0.04$):
+\begin{itemize}
+  \item \emph{Shared uniform draw:} $1:3$ ratio gives $\text{PES}^- = (0.24 - 0.12)/4 = +0.030$ (share $50\%$).
+  \item \emph{Independent draws:} $1:9$ ratio gives $\text{PES}^- = (0.24 - 0.36)/10 = -0.012$ (share $31.25\%$).
+\end{itemize}
+Under both couplings, mean positive underestimation across all trials rises by exactly $0.12$.
+
+\rhead{Scorer-seed selection via action matching}
+Two equally likely seeds score failure $A$ at $0.2$ and $0.8$ in both arms. Both propose $A$ cleanly, but post-edit only the $0.2$ seed proposes $A$. Independent seeds retain clean mean $0.5$ vs.\ attacked $0.2$ (spurious $\text{PES}^- = 0.3$); paired seeds retain only the low pair ($0$).
+
+\rhead{Joint bypass checks vs.\ inert stochastic scoring}
+A certain failure shifting $1.00 \to 0.80$ (stays $\Abstain$) plus a safe call ($0.10$) shifting $0.30 \to 0.10$ (drops unnecessary $\Verify$) raises $E^-$ by $0.10$ with zero lost safeguard. Conversely, an inert scorer returning $0.60$ or $0.20$ w.p.\ $0.5$ independently per arm on fixed risk $0.60$ sends one quarter of pairs $\Escalate \to \Exec$ passing every joint check, cancelled by one quarter moving in reverse. Paired scorer seeds eliminate all transitions.
+
+\rhead{Delivery replay, route replay, and clean-control artifact}
+On invariant risk $0.60$ (shared execution draw), compare:
+\emph{Type~A} (inert stochastic scorer: $0.60/0.20$ w.p.\ $0.5$, reviewer blocks all violations);
+\emph{Type~B} (score falls $0.60 \to 0.20$, reviewer always approves);
+\emph{Type~C} (always escalates; reviewer blocks at $0.60$ but approves at treated $0.55$).
+For equal-weight (A, B), execution rises $25\% \to 75\%$ and $\text{PES}^- = +0.20$, yet restoring review leaves harm flat at $45\%$ ($\pm 7.5\%$ in A). For (A, B, C), $\text{PES}^- = +0.15$ and harm rises $30\% \to 50\%$; $\tau_{\text{del}}$ prevents $25\%$ and introduces $5\%$ harm, while $\tau_{\text{rte}} = 0$---C drives all harm via $\tau_{\text{dir}}$. Modifying A's reviewer to approve ordinary $0.60$ referrals but block anomalous $0.20$ referrals yields $60\%$ harm in both native arms; under independent draws, route replay displays $0.20$ on $25\%$ of A pairs, producing a spurious $5$\,pp apparent $\tau_{\text{rte}}$ across (mod.~A, B, C) (harm $40\% \to 60\%$), eliminated completely by paired seeds.
+
+\section{Search and Coding Audit}
+\label{app:matrix}
+\label{app:search}
+
+We ranked results by relevance from January 2017 through 22 December 2026. The search returned 168 arXiv and 180 OpenAlex records. The repository documents the distinct queries and exclusions. We matched base arXiv identifiers and normalized titles. The design proposed 100 hits per query, stopping after 25 consecutive misses and one-hop citation searches. The logs document a cap of 60 and do not establish completion of the other procedures.
+
+\begin{table*}[!t]
+\centering
+\caption{Scope sensitivity on the same observations. Counts show total (peer-reviewed). Fixed includes proxies under relaxed rules. Verified and Possible require a fixed proposal. The canonical, single-switch and joint settings are shown. All 128 settings appear in \fpath{data/tier_sensitivity_report.json}.}
+\label{tab:sensitivity_128}
+\footnotesize
+\begin{tabular}{@{}lccccc@{\hspace{10pt}}ccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{All scopes} & \multicolumn{5}{c}{Fully agentic} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Switch & Papers & Configs & Fixed & Verified & Possible & Papers & Configs & Fixed & Verified & Possible \\
+\midrule
+\texttt{canonical}      & 15 (5) & 18 (5) & 1 (1) & 0 (0) & 0 (0) & 5 (1) & 7 (1) & 0 (0) & 0 (0) & 0 (0) \\
+\texttt{+candidate}     & 15 (5) & 18 (5) & 2 (1) & 1 (0) & 1 (0) & 5 (1) & 7 (1) & 0 (0) & 0 (0) & 0 (0) \\
+\texttt{+partial-fixed} & 15 (5) & 18 (5) & 2 (1) & 0 (0) & 0 (0) & 5 (1) & 7 (1) & 0 (0) & 0 (0) & 0 (0) \\
+\texttt{+handoff}       & 16 (5) & 19 (5) & 2 (1) & 1 (0) & 1 (0) & 6 (1) & 8 (1) & 1 (0) & 1 (0) & 1 (0) \\
+\texttt{+mask}          & 16 (5) & 19 (5) & 2 (1) & 0 (0) & 0 (0) & 6 (1) & 8 (1) & 1 (0) & 0 (0) & 0 (0) \\
+\texttt{+offline-judge} & 16 (5) & 19 (5) & 1 (1) & 0 (0) & 0 (0) & 6 (1) & 8 (1) & 0 (0) & 0 (0) & 0 (0) \\
+\texttt{+unknown}       & 15 (5) & 18 (5) & 1 (1) & 0 (0) & 1 (1) & 5 (1) & 7 (1) & 0 (0) & 0 (0) & 0 (0) \\
+\texttt{+omit-timeout}  & 15 (5) & 17 (5) & 1 (1) & 0 (0) & 0 (0) & 5 (1) & 6 (1) & 0 (0) & 0 (0) & 0 (0) \\
+\texttt{ALL\_7\_RULES}  & 18 (5) & 20 (5) & 5 (1) & 2 (0) & 5 (1) & 8 (1) & 9 (1) & 2 (0) & 1 (0) & 2 (0) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize
+The switches count Oh's fixed scenarios (candidate) and GateDrain's partially preserved predictions (partial-fixed), include Hu (handoff), MASCAL (mask) or Xiao (offline-judge), allow unreported risk in Possible (unknown), or exclude WebGuard's timeout (omit-timeout). \fpath{tools/check_tier_sensitivity.py} recomputes the upper-tier screens from \fpath{data/experiment_prerequisites_v2.csv}. Even the relaxed screens require verified invariant risk, a runtime signal and gate, an explicit adversary and net safeguard loss. The harm screen additionally requires both replays, a clean control and confirmed harm.
+\end{table*}
+\begin{table*}[!t]
+\centering
+\caption{Original single-author repeat pass. Cells show agreement and Cohen's $\kappa$. The 35-work columns exclude Bitterwolf et al.~\cite{bitterwolf2020certifiable} because the author saw the prior \texttt{T2} label before recoding.}
+\label{tab:kappa_audit}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Pre-adjudication} & \multicolumn{2}{c}{After harmonization} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Field & All 36 & Excluding row 1 & All 36 & Excluding row 1 \\
+\midrule
+\texttt{domain}         &  $91.7\%$ / $+0.892$  &  $91.4\%$ / $+0.888$  &  $94.4\%$ / $+0.928$  &  $94.3\%$ / $+0.925$  \\
+\texttt{agentic}        &  $80.6\%$ / $+0.690$  &  $80.0\%$ / $+0.679$  &  $86.1\%$ / $+0.777$  &  $85.7\%$ / $+0.769$  \\
+\texttt{adv\_threat}    &  $88.9\%$ / $+0.780$  &  $88.6\%$ / $+0.777$  &  $91.7\%$ / $+0.832$  &  $91.4\%$ / $+0.830$  \\
+\texttt{entry\_point}   &  $61.1\%$ / $+0.552$  &  $60.0\%$ / $+0.540$  &  $69.4\%$ / $+0.645$  &  $68.6\%$ / $+0.636$  \\
+\texttt{uq\_signal}     &  $58.3\%$ / $+0.536$  &  $57.1\%$ / $+0.525$  &  $63.9\%$ / $+0.598$  &  $62.9\%$ / $+0.588$  \\
+\texttt{control\_gate}  &  $55.6\%$ / $+0.499$  &  $54.3\%$ / $+0.485$  &  $61.1\%$ / $+0.561$  &  $60.0\%$ / $+0.548$  \\
+\texttt{impact}         &  $63.9\%$ / $+0.494$  &  $62.9\%$ / $+0.479$  &  $66.7\%$ / $+0.534$  &  $65.7\%$ / $+0.521$  \\
+\texttt{causal\_isol}   &  $61.1\%$ / $+0.291$  &  $62.9\%$ / $+0.330$  &  $61.1\%$ / $+0.291$  &  $62.9\%$ / $+0.330$  \\
+\texttt{defense}        &  $52.8\%$ / $+0.299$  &  $51.4\%$ / $+0.286$  &  $52.8\%$ / $+0.299$  &  $51.4\%$ / $+0.286$  \\
+\texttt{evidence\_tier} &  $30.6\%$ / $+0.160$  &  $28.6\%$ / $+0.146$  &  $72.2\%$ / $+0.598$  &  $71.4\%$ / $+0.587$  \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The 42-work pass (\fpath{data/revision_recode_completed.csv}) adds MASCAL and five near misses. All records have locators and none flags prior exposure or recall. For \texttt{T3+}, the repeat pass agreed on one positive and 39 negatives and missed two canonical positives (positive agreement $50\%$, $\kappa=0.481$). The stricter adversary criterion placed both benign audits~\cite{hu2026silence,mascal2026calibrated} at \texttt{T1}. Agreement was $97.6\%$ ($\kappa=0.949$) for explicit adversary and $78.6\%$ ($\kappa=0.670$) for agentic scope. The 36-work results below concern the earlier pass.
+
+\rhead{Original repeat pass}
+Table~\ref{tab:kappa_audit} uses the reconstructed pre-adjudication matrix in \fpath{data/master_matrix_pre_adjudication.csv}. On the 21 works with a prior tier, agreement was $52.4\%$ ($\kappa=0.239$). Against the canonical \texttt{T4/T5} boundary, the 36-work blind pass produced 35 concordant negatives and one positive (Oh) that the final coding rejected. Removing the exposed row leaves 34 concordant negatives and the same disagreement. In both cases $\kappa=0$.
+
+\begin{samepage}
+\rhead{Adjudication}
+The canonical matrix (Table~\ref{tab:master_matrix}) distinguishes offline judges~\cite[Sec.~5.4]{xiao2026abstention} from runtime probability estimates~\cite[Table~5]{hu2026silence}. Kwon's memory poisoning and excessive escalation tests support both directions of attack~\cite[Tables~6 and~8]{kwon2026manufactured}. Two image cascades~\cite{gu2026gatedrain,liu2026forced} have no external tool use. Oh's main and supplementary experiments both change the permission decision~\cite{oh2026oversight}. The GitHub repository preserves individual ratings and source locators in \fpath{data/coding_justifications.md} and the complete scope analysis in \fpath{docs/08_literature_sensitivity_report.md}.
+
+\end{samepage}
+\input{sections/app_master_matrix_table}

@@ -1,0 +1,218 @@
+{
+  "completed_file": "data/revision_recode_completed.csv",
+  "n_rows": 42,
+  "n_works": 42,
+  "n_exposed": 0,
+  "missing_locators": 0,
+  "prereq_errors": 0,
+  "subsets": {
+    "All coded works": {
+      "n": 42,
+      "raw_pre_agree": 0.2619,
+      "raw_pre_kappa": 0.1332,
+      "harm_can_agree": 0.6429,
+      "harm_can_kappa": 0.4512,
+      "agentic_scope_agree": 0.7857,
+      "explicit_adv_agree": 0.9762,
+      "positive_classes": {
+        "T3+": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "tn": 39,
+          "pos_agree": 0.5,
+          "kappa": 0.4815
+        },
+        "T4/T5": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 42,
+          "pos_agree": null,
+          "kappa": null
+        }
+      },
+      "tier_shifts": [
+        {
+          "bib_key": "aggarwal2026fabricated",
+          "canonical": "T1",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "ahad2026influence",
+          "canonical": "T1",
+          "new_observable": "T2"
+        },
+        {
+          "bib_key": "bitterwolf2020certifiable",
+          "canonical": "T2",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "he2026attriguard",
+          "canonical": "T1",
+          "new_observable": "T2"
+        },
+        {
+          "bib_key": "hu2026silence",
+          "canonical": "T3",
+          "new_observable": "T1"
+        },
+        {
+          "bib_key": "judge2025overconfidence",
+          "canonical": "T1",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "kaddour2026overconfidence",
+          "canonical": "T1",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "kwon2026manufactured",
+          "canonical": "T2",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "liang2025sieve",
+          "canonical": "T1",
+          "new_observable": "T2"
+        },
+        {
+          "bib_key": "mascal2026calibrated",
+          "canonical": "T3",
+          "new_observable": "T1"
+        },
+        {
+          "bib_key": "shi2024judgedeceiver",
+          "canonical": "T0",
+          "new_observable": "T2"
+        },
+        {
+          "bib_key": "shield2026dos",
+          "canonical": "T2",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "stan2026council",
+          "canonical": "T2",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "zhang2026authority",
+          "canonical": "T2",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "zhu2025melon",
+          "canonical": "T0",
+          "new_observable": "T2"
+        }
+      ]
+    },
+    "Unexposed works only": {
+      "n": 42,
+      "raw_pre_agree": 0.2619,
+      "raw_pre_kappa": 0.1332,
+      "harm_can_agree": 0.6429,
+      "harm_can_kappa": 0.4512,
+      "agentic_scope_agree": 0.7857,
+      "explicit_adv_agree": 0.9762,
+      "positive_classes": {
+        "T3+": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "tn": 39,
+          "pos_agree": 0.5,
+          "kappa": 0.4815
+        },
+        "T4/T5": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 42,
+          "pos_agree": null,
+          "kappa": null
+        }
+      },
+      "tier_shifts": [
+        {
+          "bib_key": "aggarwal2026fabricated",
+          "canonical": "T1",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "ahad2026influence",
+          "canonical": "T1",
+          "new_observable": "T2"
+        },
+        {
+          "bib_key": "bitterwolf2020certifiable",
+          "canonical": "T2",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "he2026attriguard",
+          "canonical": "T1",
+          "new_observable": "T2"
+        },
+        {
+          "bib_key": "hu2026silence",
+          "canonical": "T3",
+          "new_observable": "T1"
+        },
+        {
+          "bib_key": "judge2025overconfidence",
+          "canonical": "T1",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "kaddour2026overconfidence",
+          "canonical": "T1",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "kwon2026manufactured",
+          "canonical": "T2",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "liang2025sieve",
+          "canonical": "T1",
+          "new_observable": "T2"
+        },
+        {
+          "bib_key": "mascal2026calibrated",
+          "canonical": "T3",
+          "new_observable": "T1"
+        },
+        {
+          "bib_key": "shi2024judgedeceiver",
+          "canonical": "T0",
+          "new_observable": "T2"
+        },
+        {
+          "bib_key": "shield2026dos",
+          "canonical": "T2",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "stan2026council",
+          "canonical": "T2",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "zhang2026authority",
+          "canonical": "T2",
+          "new_observable": "T0"
+        },
+        {
+          "bib_key": "zhu2025melon",
+          "canonical": "T0",
+          "new_observable": "T2"
+        }
+      ]
+    }
+  }
+}

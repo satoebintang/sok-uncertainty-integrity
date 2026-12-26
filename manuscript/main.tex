@@ -1,0 +1,89 @@
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage[letterpaper,hmargin=0.75in,vmargin=1in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{microtype,cite}
+\usepackage{xurl}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\captionsetup[table]{position=top}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[pdfusetitle]{hyperref}
+\input{macros}
+
+% Breakable, case-preserving upright monospace path formatting (works cleanly inside captions too)
+\urlstyle{tt}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-\do\.\do\/}
+\newcommand{\fpath}[1]{\textnormal{\ttfamily\nolinkurl{#1}}}
+
+% Visually distinct run-in heading (plain \paragraph blends into body text)
+\newcommand{\rhead}[1]{\par\addvspace{2.5pt plus 0.5pt minus 0.5pt}\noindent\textbf{#1.}\hspace{0.45em}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+
+\hypersetup{
+  pdfauthor={Raden Mas Genggam Satoe Bintang},
+  pdfsubject={Routing loss and safeguard decisions for fixed tool calls},
+  pdfkeywords={uncertainty integrity, AI agents, tool use, routing loss, fixed-call replay},
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black
+}
+
+\pdfstringdefDisableCommands{\def\\{ }}
+\date{}
+\title{Uncertainty Integrity in Tool-Using AI Agents:\\Routing Loss and Fixed-Call Replay}
+
+\author{{\rm Raden Mas Genggam Satoe Bintang}
+  \\ Badan Siber dan Sandi Negara\\
+  \href{mailto:rm.genggam@bssn.go.id}{rm.genggam@bssn.go.id}}
+
+\begin{document}
+\maketitle
+\raggedbottom
+
+\begin{abstract}
+Can an untrusted observation weaken oversight while an agent's proposed tool call stays fixed? We audit uncertainty integrity through fixed-call replay. We edit only the estimator's input, measure Pure Epistemic Shift at fixed reference risk and restore the original score or route in separate replays. In our audit of 68 works, none of the seven fully agentic adversarial configurations held the call fixed. With intermediate reference risks, equal coverage and failure rates at every cutoff can conceal different routing losses. With deterministic labels, the corresponding failure masses, coverage and overall prevalence identify mean loss.
+
+Our primary endpoint was the change in immediate safeguard bypass on naturally proposed AgentDojo calls. Among 24 unauthorized calls from Qwen and 21 from Phi, bypass stayed at zero. We found retrospectively that both calibrated score floors precluded immediate execution. This result establishes a limit of the evaluation design and provides no evidence of robustness.
+
+In an exploratory replay of 85 prespecified unauthorized calls, a note claiming 1\% risk moved 34 Phi decisions from cross-model review to structural verification. Writes violating the implemented argument policy rose from 22 to 42. The increase was 23.5 percentage points by task and 30.2 points when averaging families within suites and weighting suites equally (95\% bootstrap interval 21.1 to 40.4). On all 20 additional writes Phi reported exactly 1\% raw risk, even though 19 retained an explicit mismatch warning. Verification checked only a constant flag in ten cases, found no address to check in two and checked available funds in eight. The result depends on these limited checks. Its frequency under stronger safeguards remains open.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_background_formalization}
+\input{sections/03_threat_model}
+\input{sections/06_poc_case_study}
+\input{sections/04_taxonomy}
+\input{sections/05_systematization}
+\input{sections/07_open_challenges}
+\input{sections/07_limitations}
+\input{sections/08_conclusion}
+
+
+\bibliographystyle{plainurl}
+\begingroup
+\raggedright
+\bibliography{references}
+\endgroup
+
+\appendix
+% Keep the three full-width audit tables together when the text ends.
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.86}
+\renewcommand{\textfraction}{0.12}
+\input{sections/ethics_open_science}
+\input{sections/09_appendix}
+\end{document}

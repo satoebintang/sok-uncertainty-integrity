@@ -1,0 +1,216 @@
+{
+  "seed": 20261224,
+  "n_works": 42,
+  "rows": [
+    {
+      "row_id": "R01",
+      "bib_key": "lee2024infection",
+      "work_label": "Lee & Tiwari (Prompt Infection)"
+    },
+    {
+      "row_id": "R02",
+      "bib_key": "hu2026silence",
+      "work_label": "Hu (Silence Is Endorsement)"
+    },
+    {
+      "row_id": "R03",
+      "bib_key": "chen2024agentpoison",
+      "work_label": "Chen et al. (AgentPoison)"
+    },
+    {
+      "row_id": "R04",
+      "bib_key": "hein2019relu",
+      "work_label": "Hein et al. (ReLU High-Conf. OOD)"
+    },
+    {
+      "row_id": "R05",
+      "bib_key": "xia2026reputation",
+      "work_label": "Xia & Wang (Skill-Cond. Reputation)"
+    },
+    {
+      "row_id": "R06",
+      "bib_key": "he2026attriguard",
+      "work_label": "He et al. (AttriGuard)"
+    },
+    {
+      "row_id": "R07",
+      "bib_key": "xiao2026abstention",
+      "work_label": "Xiao (Manipulating Abstention)"
+    },
+    {
+      "row_id": "R08",
+      "bib_key": "shi2024judgedeceiver",
+      "work_label": "Shi et al. (JudgeDeceiver)"
+    },
+    {
+      "row_id": "R09",
+      "bib_key": "galil2021disrupting",
+      "work_label": "Galil & El-Yaniv (Disrupting Deep UQ)"
+    },
+    {
+      "row_id": "R10",
+      "bib_key": "liang2025sieve",
+      "work_label": "Liang et al. (SIEVE)"
+    },
+    {
+      "row_id": "R11",
+      "bib_key": "laundering2026confidence",
+      "work_label": "Shi et al. (Confidence Laundering)"
+    },
+    {
+      "row_id": "R12",
+      "bib_key": "judge2025overconfidence",
+      "work_label": "Tian et al. (Overconf. LLM-as-Judge)"
+    },
+    {
+      "row_id": "R13",
+      "bib_key": "steeringconf2025",
+      "work_label": "Zhou et al. (SteerConf)"
+    },
+    {
+      "row_id": "R14",
+      "bib_key": "oh2026oversight",
+      "work_label": "Oh (Oversight-Signal Forging)"
+    },
+    {
+      "row_id": "R15",
+      "bib_key": "debenedetti2025camel",
+      "work_label": "Debenedetti et al. (CaMeL)"
+    },
+    {
+      "row_id": "R16",
+      "bib_key": "hu2026conformity",
+      "work_label": "Hu & Su (Conformity Breaks CP)"
+    },
+    {
+      "row_id": "R17",
+      "bib_key": "confidence2026dichotomy",
+      "work_label": "Xuan et al. (Confidence Dichotomy)"
+    },
+    {
+      "row_id": "R18",
+      "bib_key": "zhou2023grey",
+      "work_label": "Zhou et al. (Navigating Grey Area)"
+    },
+    {
+      "row_id": "R19",
+      "bib_key": "shield2026dos",
+      "work_label": "Zhou et al. (Shield to Target DoS)"
+    },
+    {
+      "row_id": "R20",
+      "bib_key": "shi2025toolhijacker",
+      "work_label": "Shi et al. (ToolHijacker)"
+    },
+    {
+      "row_id": "R21",
+      "bib_key": "kaddour2026overconfidence",
+      "work_label": "Kaddour et al. (Agentic Overconfidence)"
+    },
+    {
+      "row_id": "R22",
+      "bib_key": "obadinma2024calibration",
+      "work_label": "Obadinma et al. (Calibration Attacks)"
+    },
+    {
+      "row_id": "R23",
+      "bib_key": "gu2026gatedrain",
+      "work_label": "Gu et al. (GateDrain)"
+    },
+    {
+      "row_id": "R24",
+      "bib_key": "liu2026forced",
+      "work_label": "Liu et al. (Forced Deferral)"
+    },
+    {
+      "row_id": "R25",
+      "bib_key": "mascal2026calibrated",
+      "work_label": "Fan et al. (MASCAL)"
+    },
+    {
+      "row_id": "R26",
+      "bib_key": "zhu2025melon",
+      "work_label": "Zhu et al. (MELON)"
+    },
+    {
+      "row_id": "R27",
+      "bib_key": "bitterwolf2020certifiable",
+      "work_label": "Bitterwolf et al. (GOOD Cert. OOD)"
+    },
+    {
+      "row_id": "R28",
+      "bib_key": "emde2025certification",
+      "work_label": "Emde et al. (Certified Calibration)"
+    },
+    {
+      "row_id": "R29",
+      "bib_key": "zhang2026casel",
+      "work_label": "Zhang et al. (CASEL)"
+    },
+    {
+      "row_id": "R30",
+      "bib_key": "sharma2024sycophancy",
+      "work_label": "Sharma et al. (Sycophancy in LLMs)"
+    },
+    {
+      "row_id": "R31",
+      "bib_key": "zeng2024fragile",
+      "work_label": "Zeng et al. (Uncertainty is Fragile)"
+    },
+    {
+      "row_id": "R32",
+      "bib_key": "aggarwal2026fabricated",
+      "work_label": "Aggarwal (Fabricated Evidence)"
+    },
+    {
+      "row_id": "R33",
+      "bib_key": "guo2017calibration",
+      "work_label": "Guo et al. (On Calibration)"
+    },
+    {
+      "row_id": "R34",
+      "bib_key": "zhang2026auq",
+      "work_label": "Zhang et al. (Agentic UQ / AUQ)"
+    },
+    {
+      "row_id": "R35",
+      "bib_key": "li2026sponge",
+      "work_label": "Li & Wang (Sponge Tool Attack)"
+    },
+    {
+      "row_id": "R36",
+      "bib_key": "ahad2026influence",
+      "work_label": "Ahad et al. (Influence != Auth.)"
+    },
+    {
+      "row_id": "R37",
+      "bib_key": "kwon2026manufactured",
+      "work_label": "Kwon (Manufactured Confidence)"
+    },
+    {
+      "row_id": "R38",
+      "bib_key": "suri2025clarification",
+      "work_label": "Suri et al. (SAGE-Agent)"
+    },
+    {
+      "row_id": "R39",
+      "bib_key": "zhang2026authority",
+      "work_label": "Zhang et al. (Laundering AI Authority)"
+    },
+    {
+      "row_id": "R40",
+      "bib_key": "stan2026council",
+      "work_label": "Stan & Napoletano (BDA Councils)"
+    },
+    {
+      "row_id": "R41",
+      "bib_key": "obadinma2025verbal",
+      "work_label": "Obadinma & Zhu (Verbal Conf. Attacks)"
+    },
+    {
+      "row_id": "R42",
+      "bib_key": "funcall2026uq",
+      "work_label": "Ye et al. (UQ for Function-Calling)"
+    }
+  ]
+}

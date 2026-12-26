@@ -1,0 +1,16 @@
+\section{Comparing Prior Experiments}
+\label{sec:taxonomy}
+
+We code each configuration by manipulation mechanism, signal, decision and impact. These axes let the same work provide evidence about one link in a failure sequence while leaving other links untested. The GitHub repository records the complete coding matrix.
+
+\rhead{Axis 1: Manipulation mechanism}
+Linguistic framing shifts verbalized confidence even without gradient access: SteerConf's \emph{very cautious} cue lowers GPT-3.5 verbal confidence by $14.66$--$25.98$ points~\cite[Table~4]{steeringconf2025}, whereas sycophancy leaves GPT-4 numeric confidence flat at $98.9\%$ despite flipping answers~\cite[App.~A.4]{sharma2024sycophancy}. Similarly, fabricated market panels lift action commitment on unknowable questions from $24.5\%$ to $36.8\%$ while stated probabilities barely move~\cite{aggarwal2026fabricated}. Distributional steering spans image edits~\cite{bitterwolf2020certifiable,zhang2026authority,liu2026forced,gu2026gatedrain}, word substitutions~\cite{formento2025ceattack}, and offline LoRA backdoors~\cite{zeng2024fragile} (tagged \texttt{D, W}). Memory and delegation attacks exploit multi-hop persistence: importance-score spoofing~\cite[Table~1]{lee2024infection}, CF/RAG precedent poisoning~\cite{oh2026oversight}, and stripping \texttt{UNVERIFIED} provenance tags across lossy handoffs~\cite{hu2026silence}.
+
+\rhead{Axis 2: Signal family (\texttt{V, L, S, J, R})}
+Verbal reports (V), logits (L), sampling (S) and judges (J) leave a residual category (R) for hidden-state probes~\cite{laundering2026confidence}, EVPI beliefs~\cite{suri2025clarification}, symbolic guards~\cite{epla2026coordination}, outcome/intervention heads~\cite{liu2026sureact,zhang2026intervention,yao2026tripwire}, reputation estimators~\cite{xia2026reputation}, and dialectical council posteriors~\cite{stan2026council}. Crucially, signal tags distinguish whether a model \emph{attacks} a signal (e.g., \texttt{J} in Zhou et al.~\cite{shield2026dos}, \texttt{V, L, J} in Oh~\cite{oh2026oversight}) versus \emph{uses} a signal defensively (e.g., AttriGuard's fallback judge~\cite{he2026attriguard} and SIEVE's escalation judge~\cite{liang2025sieve}).
+
+\rhead{Axis 3: Control decisions}
+We map prior gates onto four operational roles---\texttt{Ver} (precondition or verifier check), \texttt{Abs} (withholding a proposed action), \texttt{Esc} (referral to an automated cross-family reviewer or human operator, kept distinct in empirical claims), and \texttt{Act} (tool/argument/peer selection). Detailed canonical Proposal Rule boundary conventions appear in Appendix~\ref{app:matrix}.
+
+\rhead{Axis 4: Security impact vs.\ proxies}
+Directional matrix tags must not be conflated with realized security harm. Benign overconfidence studies~\cite{confidence2026dichotomy,kaddour2026overconfidence,zhang2026auq} (alongside the benign consolidation arm of~\cite{kwon2026manufactured}) and loop-inflation proxies~\cite{li2026sponge} share surface direction (\texttt{FC}/\texttt{FU}) without proving adversarial probability-mediated gate failure. Conversely, WebGuard's 30\,s timeout removes review with \emph{no} emitted score~\cite[Sec.~7.3]{shield2026dos}, and confidentiality leaks can occur in final replies despite blocked tool calls~\cite{xiao2026abstention}.
