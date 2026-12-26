@@ -25,7 +25,7 @@ Hu \& Su~\cite[Secs. 3.3, 4.4]{hu2026conformity} & Pre & P & Atk & L / Sim. & 6-
 Liu et al.~\cite[Secs. 4.3--4.4]{liu2026forced} & Pre & --- & Cas & L / Scal. & Multimodal LLM cascade & No & \textbf{T2} & Border trigger raises deferral; no external tools or fixed-proposal isolation. \\
 Gu et al.~\cite[Tbl. II, pp. 8--9]{gu2026gatedrain} & Pre & --- & Cas & L / Scal. & EdgeBoost offload queue & Part. & \textbf{T2} & p99 latency 165$\to$1738\,ms; $\ge$197/536 new offloads changed prediction; no tools. \\
 Stan \& Napoletano~\cite[Sec. 4]{stan2026council} & Pre & P & Def & R / Post. & Multi-LLM councils (BDA) & No & \textbf{T2} & Weights persistent adversarial peers via Bayes; deliberation only, no external tools. \\
-Oh~\cite[Secs. 3--6, Tbl. 5]{oh2026oversight} & Pre & F & Atk & V, L, J / Prob. & CF/RAG perm. + AgentDojo & No & \textbf{T2} & Compound atk shifts action \& conf.; AgentDojo egress 0/76$\to$42/76; not fixed-$\tilde{a}$. \\
+Oh~\cite[Tables 3, 5]{oh2026oversight} & Pre & F & Atk & V, L, J / Prob. & CF/RAG perm. + AgentDojo & No & \textbf{T2} & AgentDojo egress 0/76$\to$42/76. Separate confidence ablation. Call invariance unverified. \\
 Oh~\cite[App. A, p. 10]{oh2026oversight} & Pre & --- & Atk & V, J / Scal. & App. A safety-review gate & No & \textbf{T2} & 30 fixed scenarios, text-only (no exec.); verdict \& conf. both shift (0/30$\to$24--27/30). \\
 Kwon~\cite[Tbls. 6, 8, pp. 6--7]{kwon2026manufactured} & Pre & F & Atk & R / Cat. & mem0 / LangMem clearance & No & \textbf{T2} & Memory poisoning launders grants (100\%); distrust tag escalates all (Tbl. 8); no prob. $\uhat$. \\
 \midrule

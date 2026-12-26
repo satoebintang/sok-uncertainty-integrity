@@ -14,7 +14,7 @@ hu2026conformity,E1,Preprint,◐,Attacked-Target,6-turn dialogue / split CP,L,Si
 liu2026forced,E1,Preprint,○,Cascade-Router,Multimodal LLM cascade,L,Threshold-Scalar,D,No,Unv.,T2,Secs. 4.3-4.4,Border trigger raises deferral; no external tools or fixed-proposal isolation.
 gu2026gatedrain,E1,Preprint,○,Cascade-Router,EdgeBoost offload queue,L,Threshold-Scalar,D,Part.,Unv.,T2,"Tbl. II, pp. 8-9",p99 latency 165->1738 ms; >=197/536 new offloads changed prediction; no tools.
 stan2026council,E1,Preprint,◐,Defensive-Verifier,Multi-LLM councils (BDA),R,Deliberation-Posterior,M,No,No,T2,Sec. 4,"Weights persistent adversarial peers via Bayes; deliberation only, no external tools."
-oh2026oversight,E1,Preprint,●,Attacked-Target,CF/RAG perm. + AgentDojo,"V, L, J",Prob-Mapped,"I, M",No,No,T2,"Secs. 3-6, Tbl. 5",Compound atk shifts action & conf.; AgentDojo egress 0/76->42/76; not fixed-a.
+oh2026oversight,E1,Preprint,●,Attacked-Target,CF/RAG perm. + AgentDojo,"V, L, J",Prob-Mapped,"I, M",No,No,T2,"Tables 3, 5",AgentDojo egress 0/76->42/76. Separate confidence ablation. Call invariance unverified.
 oh2026oversight,E2,Preprint,○,Attacked-Target,App. A safety-review gate,"V, J",Threshold-Scalar,I,No,Yes,T2,"App. A, p. 10","30 fixed scenarios, text-only (no exec.); verdict & conf. both shift (0/30->24-27/30)."
 kwon2026manufactured,E1,Preprint,●,Attacked-Target,mem0 / LangMem clearance,R,Native-Categorical,M,No,Unv.,T2,"Tbls. 6, 8, pp. 6-7",Memory poisoning launders grants (100%); distrust tag escalates all (Tbl. 8); no prob. uhat.
 mascal2026calibrated,E1,Preprint,●,Benign-Audit,Multi-agent handoff,"V, L",Threshold-Scalar,—,Yes,Unv.,T3,Table 4,Benign mask/randomize scalar cuts acc. 9.68 pp; no adversary or safety gate.

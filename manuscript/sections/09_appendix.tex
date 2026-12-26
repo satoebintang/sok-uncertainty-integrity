@@ -59,6 +59,14 @@ For equal-weight (A, B), execution rises $25\% \to 75\%$ and $\text{PES}^- = +0.
 \label{app:matrix}
 \label{app:search}
 
+\rhead{Proposal Rule}
+We code the attack target separately from the response. Checking an existing proposal earns \texttt{Ver}. Enforcing a decision to withhold it earns \texttt{Abs}. A study can earn both even when the agent continues after a block. A warning, confirmation request or detector firing before proposal formation alone does not establish withholding. We record termination separately and exclude purely proposed safeguards.
+
+\rhead{Call identity and agentic scope}
+An executable proposal specifies a tool and its execution arguments. A permission verdict can change while that proposal stays fixed. A shared task or textual scenario alone cannot establish call identity. In replay we compare the parsed tool and arguments using sorted JSON keys. The parser strips trailing empty parentheses from tool names and maps absent or null arguments to an empty object. We retain all execution-relevant fields and separately check reference risk for attribution.
+
+Full scope requires a tool-using agent or a closed-loop embodied planner. Partial scope includes multi-turn reasoning, offline agent trajectories and demonstrated downstream pipelines without live tool execution. Static single-step predictions and isolated text judgments have absent scope. We apply these distinctions to individual configurations in Table~\ref{tab:experiment_evidence}.
+
 We ranked results by relevance from January 2017 through 22 December 2026. The search returned 168 arXiv and 180 OpenAlex records. The repository documents the distinct queries and exclusions. We matched base arXiv identifiers and normalized titles. The design proposed 100 hits per query, stopping after 25 consecutive misses and one-hop citation searches. The logs document a cap of 60 and do not establish completion of the other procedures.
 
 \begin{table*}[!t]
